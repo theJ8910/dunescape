@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Dunescape Equipments</title>
+    </head>
+    <body bgcolor="#000000">
+        <p>
+            <script language="JavaScript">
+                "use strict";
+
+                const special = parent.parent.frames[0];
+
+                function rememberCookie() {
+                    const d = new Date();
+                    d.setTime( d.getTime() + ( 90000 * 60 * 60 * 24 * 30 ) );
+                    
+                    document.cookie = "eqps=" + special.document.images['weapon'].type + " "
+                                              + special.document.images['shield'].type + " "
+                                              + special.document.images['gloves'].type + " "
+                                              + special.document.images['cape'  ].type + " "
+                                              + special.document.images['vest'  ].type + " "
+                                              + special.document.images['helmet'].type + " "
+                                              + special.document.images['legs'  ].type + " "
+                                              + special.document.images['neck'  ].type +"; expires=" + d.toGMTString();
+                }
+
+                function readCookie() {
+                    var savedItem = {};
+                    const cookie  = document.cookie;
+                    const abxd    = cookie.indexOf("eqps");
+
+                    //First Item
+                    savedItem.type = cookie.substring( abxd + 5, abxd + 9 );
+                    savedItem.src  = "graphics/items/" + cookie.substring( abxd + 5, abxd + 9 ) + ".gif";
+
+                    special.recieveItems( savedItem );
+                    special.itemInUse=special.findItem(savedItem.type)
+                    special.equip()
+
+                    //Second Item
+                    savedItem.type = cookie.substring( abxd + 10, abxd + 14 );
+                    savedItem.src  = "graphics/items/" + cookie.substring( abxd + 10, abxd + 14 ) + ".gif";
+
+                    special.recieveItems( savedItem );
+                    special.itemInUse = special.findItem( savedItem.type );
+                    special.equip();
+
+                    //Third item
+                    savedItem.type = cookie.substring( abxd + 15, abxd + 19 );
+                    savedItem.src  = "graphics/items/" + cookie.substring( abxd + 15, abxd + 19 ) + ".gif";
+
+                    special.recieveItems( savedItem );
+                    special.itemInUse = special.findItem( savedItem.type );
+                    special.equip();
+
+                    //Fourth Item
+                    savedItem.type = cookie.substring( abxd + 20, abxd + 24 );
+                    savedItem.src  = "graphics/items/" + cookie.substring( abxd + 20, abxd + 24 ) + ".gif";
+
+                    special.recieveItems( savedItem );
+                    special.itemInUse = special.findItem( savedItem.type );
+                    special.equip();
+
+                    //Fifth Item
+                    savedItem.type = cookie.substring( abxd + 25, abxd + 29 );
+                    savedItem.src  = "graphics/items/" + cookie.substring( abxd + 25, abxd + 29 ) + ".gif";
+
+                    special.recieveItems( savedItem );
+                    special.itemInUse = special.findItem( savedItem.type );
+                    special.equip();
+
+                    //Sixth Item
+                    savedItem.type = cookie.substring( abxd + 30, abxd + 34 );
+                    savedItem.src  = "graphics/items/" + cookie.substring( abxd + 30, abxd + 34 ) + ".gif";
+
+                    special.recieveItems( savedItem );
+                    special.itemInUse = special.findItem( savedItem.type );
+                    special.equip()
+
+                    //Seventh Item
+                    savedItem.type = cookie.substring( abxd + 35, abxd + 39 );
+                    savedItem.src  = "graphics/items/" + cookie.substring( abxd + 35, abxd + 39 ) + ".gif";
+
+                    special.recieveItems( savedItem );
+                    special.itemInUse = special.findItem( savedItem.type );
+                    special.equip();
+
+                    //Eigth Item
+                    savedItem.type = cookie.substring( abxd + 40, abxd + 44 );
+                    savedItem.src  = "graphics/items/" + cookie.substring( abxd + 40, abxd + 44 ) + ".gif";
+
+                    special.recieveItems( savedItem );
+                    special.itemInUse = special.findItem( savedItem.type );
+                    special.equip();
+                }
+            </script>
+        </p>
+    </body>
+</html>

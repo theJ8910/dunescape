@@ -1,0 +1,92 @@
+{
+    "id":   "wkm2",
+    "name": "White Knight's Castle - Moat",
+    "layers": [
+        {
+            "name": "ground",
+            "zIndex": 0,
+            "tiles": [
+                [    3,    0,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [   46,   46,   46,   46,   46,   46,   46,   46,   46,   46,   46,   46,   46,   46,   46 ],
+                [   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44 ]
+            ]
+        },
+        {
+            "name": "road",
+            "tiles": [
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   32, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   31, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+            ]
+        }
+    ],
+    "entities": [
+        {
+            "id":      "sign",
+            "x":        3,
+            "y":        2,
+            "message": "White Knights Castle"
+        },
+        {
+            "id":      "scenery",
+            "x":        1,
+            "y":        6,
+            "sid":     17
+        },
+        {
+            "id":      "scenery",
+            "x":        3,
+            "y":        6,
+            "sid":     17
+        },
+        {
+            "id":      "white-knight",
+            "x":        3,
+            "y":       10
+        },
+        {
+            "id":      "white-knight",
+            "x":        1,
+            "y":       10
+        },
+        {
+            "id":      "white-knight",
+            "x":       10,
+            "y":       10
+        },
+        {
+            "id":      "white-knight",
+            "x":        1,
+            "y":        3
+        },
+        {
+            "id":      "white-knight",
+            "x":        3,
+            "y":        3
+        }
+    ],
+    "nextLevel": [
+        "wkm3",
+        "wk3",
+        "wkm1",
+        "wkw/wkw1"
+    ]
+}

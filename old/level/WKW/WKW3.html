@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Dunescape</title>
+    </head>
+    <body bgcolor="#000000" vlink="#0000FF">
+        <p>
+            <DIV ID="Message">
+                <font color="#FFFFFF" size="2" face="Arial">
+                    <strong>Loading this screen... please wait.</strong>
+                </font>
+            </DIV>
+        </p>
+        <p>
+            <!--Decides movement-->
+            <script language="JavaScript" src="../movement.js"></script>
+        </p>
+        <p>
+            <!--
+            Script makes tiles, deals with movement and action.
+            Background tiles and player only.
+            -->
+            <script language="JavaScript">
+                const special = parent.frames[0];
+
+                function makeEnemy( SRC, tileX, tileY, HP, Def, Att, Exp, Behavior ) {
+                    document.write( "<IMG SRC='" + SRC + "' STYLE='position: absolute; left: " + ( tileX * 30 ) + "px; top: " + ( tileY * 30 ) + "px' HP='" + HP + "' attack='" + Att + "' defense='" + Def + "' type='" + Behavior + "' exp='" + Exp + "' lastX='" + ( tileX * 30 ) + "' lastY='" + ( tileY * 30 ) + "'>" );
+                }
+
+                //NOTE: duplicated
+                //Preload Character Movements
+                var leftMoves     = [];
+                var rightMoves    = [];
+                var upMoves       = [];
+                var downMoves     = [];
+
+                leftMoves[0]      = new Image();
+                leftMoves[1]      = new Image();
+                leftMoves[2]      = new Image();
+
+                rightMoves[0]     = new Image();
+                rightMoves[1]     = new Image();
+                rightMoves[2]     = new Image();
+
+                upMoves[0]        = new Image();
+                upMoves[1]        = new Image();
+                upMoves[2]        = new Image();
+
+                downMoves[0]      = new Image();
+                downMoves[1]      = new Image();
+                downMoves[2]      = new Image();
+
+
+                //Preload Character Movements
+                var leftMoves     = [];
+                var rightMoves    = [];
+                var upMoves       = [];
+                var downMoves     = [];
+
+                leftMoves[0]      = new Image();
+                leftMoves[1]      = new Image();
+                leftMoves[2]      = new Image();
+
+                rightMoves[0]     = new Image();
+                rightMoves[1]     = new Image();
+                rightMoves[2]     = new Image();
+
+                upMoves[0]        = new Image();
+                upMoves[1]        = new Image();
+                upMoves[2]        = new Image();
+
+                downMoves[0]      = new Image();
+                downMoves[1]      = new Image();
+                downMoves[2]      = new Image();
+
+                leftMoves[0].src  = "../CharacterLeft"      + special.playertype + ".gif";
+                leftMoves[1].src  = "../CharacterLeftAni1"  + special.playertype + ".gif";
+                leftMoves[2].src  = "../CharacterLeftAni2"  + special.playertype + ".gif";
+
+                rightMoves[0].src = "../CharacterRight"     + special.playertype + ".gif";
+                rightMoves[1].src = "../CharacterRightAni1" + special.playertype + ".gif";
+                rightMoves[2].src = "../CharacterRightAni2" + special.playertype + ".gif";
+
+                upMoves[0].src    = "../CharacterBack"      + special.playertype + ".gif";
+                upMoves[1].src    = "../CharacterBackAni1"  + special.playertype + ".gif";
+                upMoves[2].src    = "../CharacterBackAni2"  + special.playertype + ".gif";
+
+                downMoves[0].src  = "../CharacterFront"     + special.playertype + ".gif";
+                downMoves[1].src  = "../CharacterFrontAni1" + special.playertype + ".gif";
+                downMoves[2].src  = "../CharacterFrontAni2" + special.playertype + ".gif";
+
+                var moving = 1;
+                window.onload = () => {
+                    moving = 0;
+                    newMessage( 'Playing Dunescape' );
+                };
+                var lastX = 9 * 30;
+                var lastY = 2 * 30;
+
+                var HP    = 0;
+                var HPmax = 0;
+                var GP    = 0;
+
+                Message.style.position  = "absolute";
+                Message.style.pixelLeft = 0
+                Message.style.pixelTop  = document.body.clientHeight - 16;
+
+                //Creates tiles.
+                function makeTiles( SRC, tileX, tileY, idTag, type ) {
+                    document.write( "<IMG SRC='" + SRC + "' STYLE='position: absolute; left: " + ( tileX * 30 ) + "px; top: " + ( tileY * 30 ) + "px' name='" + idTag + "' type='" + type + "'>" );
+                }
+
+                //Create Items
+                function makeItems( itemType, tileX, tileY, worth ) {
+                    document.write( "<IMG SRC='../graphics/items/I" + itemType + ".gif' STYLE='position: absolute; left: " + ( tileX * 30 ) + "px; top: " + ( tileY * 30 ) + "px' type='I" + itemType + "'worth='" + worth + "'>" );
+                }
+
+                /*
+                */
+
+                //For use with tiles with the light type.
+                function elevation( idTag, amount ) {
+                    document.images[idTag].style.filter = "alpha(opacity=" + amount + ")";
+                }
+
+                //Castle Wall
+                makeTiles( "../graphics/surface/grassWhole.jpg",  1,  1, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  2,  1, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  3,  1, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  4,  1, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  5,  1, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  6,  1, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  7,  1, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  8,  1, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  9,  1, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 10,  1, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 11,  1, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 12,  1, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 13,  1, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 14,  1, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 15,  1, "", "surface" );
+
+                //Grass, Wall and Interior
+                makeTiles( "../graphics/surface/grassWhole.jpg",  1,  2, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  2,  2, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  3,  2, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  4,  2, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  5,  2, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  6,  2, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  7,  2, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  8,  2, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  9,  2, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 10,  2, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 11,  2, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 12,  2, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 13,  2, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 14,  2, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 15,  2, "", "surface" );
+
+                //Grass, Wall and Interior
+                makeTiles( "../graphics/surface/grassWhole.jpg",  1,  3, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  2,  3, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  3,  3, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  4,  3, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  5,  3, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  6,  3, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  7,  3, "", "surface" );
+                makeTiles( "../graphics/wall/stone.jpg",          8,  3, "", "Wall"    );
+                makeTiles( "../graphics/wall/stone.jpg",          9,  3, "", "Wall"    );
+                makeTiles( "../graphics/wall/stone.jpg",         10,  3, "", "Wall"    );
+                makeTiles( "../graphics/wall/stone.jpg",         11,  3, "", "Wall"    );
+                makeTiles( "../graphics/wall/stone.jpg",         12,  3, "", "Wall"    );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 13,  3, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 14,  3, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 15,  3, "", "surface" );
+
+                //Grass, Wall and Interior
+                makeTiles( "../graphics/surface/grassWhole.jpg",  1,  4, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  2,  4, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  3,  4, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  4,  4, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  5,  4, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  6,  4, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  7,  4, "", "surface" );
+                makeTiles( "../graphics/wall/stone.jpg",          8,  4, "", "Wall"    );
+                makeTiles( "../graphics/interior/stone.jpg",      9,  4, "", "surface" );
+                makeTiles( "../graphics/interior/stone.jpg",     10,  4, "", "surface" );
+                makeTiles( "../graphics/interior/stone.jpg",     11,  4, "", "surface" );
+                makeTiles( "../graphics/wall/stone.jpg",         12,  4, "", "Wall"    );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 13,  4, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 14,  4, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 15,  4, "", "surface" );
+
+                //Grass, Wall and Interior
+                makeTiles( "../graphics/surface/grassWhole.jpg",  1,  5, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  2,  5, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  3,  5, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  4,  5, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  5,  5, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  6,  5, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  7,  5, "", "surface" );
+                makeTiles( "../graphics/wall/stone.jpg",          8,  5, "", "Wall"    );
+                makeTiles( "../graphics/interior/stone.jpg",      9,  5, "", "surface" );
+                makeTiles( "../graphics/interior/stone.jpg",     10,  5, "", "surface" );
+                makeTiles( "../graphics/interior/stone.jpg",     11,  5, "", "surface" );
+                makeTiles( "../graphics/wall/stone.jpg",         12,  5, "", "Wall"    );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 13,  5, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 14,  5, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 15,  5, "", "surface" );
+
+                //Grass, Wall and Interior
+                makeTiles( "../graphics/surface/grassWhole.jpg",  1,  6, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  2,  6, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  3,  6, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  4,  6, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  5,  6, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  6,  6, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  7,  6, "", "surface" );
+                makeTiles( "../graphics/wall/stone.jpg",          8,  6, "", "Wall"    );
+                makeTiles( "../graphics/interior/stone.jpg",      9,  6, "", "surface" );
+                makeTiles( "../graphics/interior/stone.jpg",     10,  6, "", "surface" );
+                makeTiles( "../graphics/interior/stone.jpg",     11,  6, "", "surface" );
+                makeTiles( "../graphics/wall/stone.jpg",         12,  6, "", "Wall"    );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 13,  6, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 14,  6, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 15,  6, "", "surface" );
+
+                //Grass, Wall and Interior
+                makeTiles( "../graphics/surface/grassWhole.jpg",  1,  7, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  2,  7, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  3,  7, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  4,  7, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  5,  7, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  6,  7, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  7,  7, "", "surface" );
+                makeTiles( "../graphics/wall/stone.jpg",          8,  7, "", "Wall"    );
+                makeTiles( "../graphics/wall/stone.jpg",          9,  7, "", "Wall"    );
+                makeTiles( "../graphics/interior/stone.jpg",     10,  7, "", "surface" );
+                makeTiles( "../graphics/wall/stone.jpg",         11,  7, "", "Wall"    );
+                makeTiles( "../graphics/wall/stone.jpg",         12,  7, "", "Wall"    );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 13,  7, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 14,  7, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 15,  7, "", "surface" );
+
+                //Grass, Wall and Interior
+                makeTiles( "../graphics/surface/grassWhole.jpg",  1,  8, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  2,  8, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  3,  8, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  4,  8, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  5,  8, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  6,  8, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  7,  8, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  8,  8, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  9,  8, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 10,  8, "", "roof"    ); //NOTE: roof to hide the roof when this tile is stepped on
+                makeTiles( "../graphics/surface/grassWhole.jpg", 11,  8, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 12,  8, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 13,  8, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 14,  8, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 15,  8, "", "surface" );
+
+                //Grass, Wall and Interior
+                makeTiles( "../graphics/surface/grassWhole.jpg",  1,  9, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  2,  9, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  3,  9, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  4,  9, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  5,  9, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  6,  9, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  7,  9, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  8,  9, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  9,  9, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 10,  9, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 11,  9, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 12,  9, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 13,  9, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 14,  9, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 15,  9, "", "surface" );
+
+                //Grass, Wall and Interior
+                makeTiles( "../graphics/surface/grassWhole.jpg",  1, 10, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  2, 10, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  3, 10, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  4, 10, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  5, 10, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  6, 10, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  7, 10, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  8, 10, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  9, 10, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 10, 10, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 11, 10, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 12, 10, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 13, 10, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 14, 10, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 15, 10, "", "surface" );
+
+                //Grass, Wall and Interior
+                makeTiles( "../graphics/surface/grassWhole.jpg",  1, 11, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  2, 11, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  3, 11, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  4, 11, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  5, 11, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  6, 11, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  7, 11, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  8, 11, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  9, 11, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 10, 11, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 11, 11, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 12, 11, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 13, 11, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 14, 11, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 15, 11, "", "surface" );
+
+                //Grass, Wall and Interior
+                makeTiles( "../graphics/surface/grassWhole.jpg",  1, 12, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  2, 12, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  3, 12, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  4, 12, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  5, 12, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  6, 12, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  7, 12, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  8, 12, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg",  9, 12, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 10, 12, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 11, 12, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 12, 12, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 13, 12, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 14, 12, "", "surface" );
+                makeTiles( "../graphics/surface/grassWhole.jpg", 15, 12, "", "surface" );
+
+
+                makeTiles( "../graphics/road/N-S_Road.gif",       2,  1, "", "surface" );
+                makeTiles( "../graphics/road/N-S_Road.gif",       2,  2, "", "surface" );
+                makeTiles( "../graphics/road/N-S_Road.gif",       2,  3, "", "surface" );
+                makeTiles( "../graphics/road/N-S_Road.gif",       2,  4, "", "surface" );
+                makeTiles( "../graphics/road/N-S_Road.gif",       2,  5, "", "surface" );
+                makeTiles( "../graphics/road/N-S_Road.gif",       2,  6, "", "surface" );
+                makeTiles( "../graphics/road/N-S_Road.gif",       2,  7, "", "surface" );
+                makeTiles( "../graphics/road/N-E-S_Road.gif",     2,  8, "", "surface" );
+                makeTiles( "../graphics/road/W-E_Road.gif",       3,  8, "", "surface" );
+                makeTiles( "../graphics/road/W-E_Road.gif",       4,  8, "", "surface" );
+                makeTiles( "../graphics/road/W-E_Road.gif",       5,  8, "", "surface" );
+                makeTiles( "../graphics/road/W-E_Road.gif",       6,  8, "", "surface" );
+                makeTiles( "../graphics/road/W-E_Road.gif",       7,  8, "", "surface" );
+                makeTiles( "../graphics/road/W-E_Road.gif",       8,  8, "", "surface" );
+                makeTiles( "../graphics/road/W-E_Road.gif",       9,  8, "", "surface" );
+                makeTiles( "../graphics/road/N-W_Road.gif",      10,  8, "", "surface" );
+
+                makeTiles( "../graphics/road/N-S_Road.gif",       2,  9, "", "surface" );
+                makeTiles( "../graphics/road/N-S_Road.gif",       2, 10, "", "surface" );
+                makeTiles( "../graphics/road/N-S_Road.gif",       2, 11, "", "surface" );
+                makeTiles( "../graphics/road/N-S_Road.gif",       2, 12, "", "surface" );
+                makeTiles( "../graphics/scenery/S007.gif",        9,  5, "", "surface" );
+
+                makeEnemy( "../computer/goblin.gif", 1, 8, 20, 7, 5, 230, "goblin" );
+
+                function checkstuff() {
+                    roofs.style.visibility = "visible";
+
+                    //Reset character if on a wall or water tile
+                    for( i = 0; i <= document.images.length - 1; i++ ) {
+                        //Wall Tile
+                        if(
+                            document.images[i].type != undefined &&
+                            document.images[i].type == "Wall"
+                        ) {
+                            //Character on tile
+                            if(
+                                document.images['Player'].style.pixelLeft == document.images[i].style.pixelLeft &&
+                                document.images['Player'].style.pixelTop  == document.images[i].style.pixelTop
+                            ) {
+                                document.images['Player'].style.pixelLeft = lastX;
+                                document.images['Player'].style.pixelTop  = lastY;
+                            }
+                        }
+
+                        //Chute with Flour
+                        if(
+                            document.images[i].type != undefined &&
+                            document.images[i].type == "S045"
+                        ) {
+                            //Character on tile
+                            if(
+                                document.images['Player'].style.pixelLeft == document.images[i].style.pixelLeft &&
+                                document.images['Player'].style.pixelTop  == document.images[i].style.pixelTop
+                            ) {
+                                document.images['Player'].style.pixelLeft = lastX;
+                                document.images['Player'].style.pixelTop  = lastY;
+                            }
+                        }
+
+                        //Water title
+                        if(
+                            document.images[i].type != undefined &&
+                            document.images[i].type == "Water"
+                        ) {
+                            //Player on tile
+                            if(
+                                document.images['Player'].style.pixelLeft == document.images[i].style.pixelLeft &&
+                                document.images['Player'].style.pixelTop  == document.images[i].style.pixelTop
+                            ) {
+                                newMessage( "I got to the surface just in time.(-1 HP)" );
+                                special.setHP( -1 );
+                                document.images['Player'].style.pixelLeft = lastX;
+                                document.images['Player'].style.pixelTop  = lastY;
+                            }
+                        }
+
+                        //Item tile
+                        if(
+                            document.images[i].type              != undefined &&
+                            document.images[i].type.indexOf("I") != -1
+                        ) {
+                            //Player on tile
+                            if(
+                                document.images['Player'].style.pixelLeft == document.images[i].style.pixelLeft &&
+                                document.images['Player'].style.pixelTop  == document.images[i].style.pixelTop
+                            ) {
+                                newMessage( "I found an item." );
+                                getItem( document.images[i] );
+                            }
+                        }
+
+                        //Roof Tile
+                        if(
+                            document.images[i].type != undefined &&
+                            document.images[i].type == "roof"
+                        ) {
+                            //Player on tile
+                            if(
+                                document.images['Player'].style.pixelLeft == document.images[i].style.pixelLeft &&
+                                document.images['Player'].style.pixelTop  == document.images[i].style.pixelTop
+                            ) {
+                                roofs.style.visibility = "hidden";
+                            }
+                        }
+                    }
+
+                    //Next screen Up
+                    if( document.images['Player'].style.pixelTop == 30 ) {
+                        special.lastX = document.images['Player'].style.pixelLeft / 30;
+                        special.lastY = 12;
+
+                        nextScreen( "u" );
+                    }
+
+                    //Next screen to the Right
+                    if( document.images['Player'].style.pixelLeft == 450 ) {
+                        special.lastX = 1;
+                        special.lastY = document.images['Player'].style.pixelTop / 30;
+
+                        nextScreen( "r" );
+                    }
+
+                    //Next Screen Down
+                    if( document.images['Player'].style.pixelTop == 360 ) {
+                        special.lastX = document.images['Player'].style.pixelLeft / 30;
+                        special.lastY = 1;
+
+                        nextScreen( "d" );
+                    }
+
+                    //Next Screen to the Left
+                    if( document.images['Player'].style.pixelLeft == 30 ) {
+                        special.lastX = 15;
+                        special.lastY = document.images['Player'].style.pixelTop / 30;
+
+                        nextScreen( "l" );
+                    }
+
+                    //Next Screen to the Left
+                    if(
+                        document.images['Player'].style.pixelLeft == 9 * 30 &&
+                        document.images['Player'].style.pixelTop  == 5 * 30
+                    ) {
+                        special.lastX = document.images['Player'].style.pixelLeft / 30;
+                        special.lastY = document.images['Player'].style.pixelTop  / 30;
+                        
+                        nextScreen( "up" );
+                    }
+                }
+
+                //Go to next screen after meeting border.
+                function nextScreen( dir ) {
+                    moving = 1;
+                    setTimeout( () => { document.bgColor = "black";  }, 100 );
+                    setTimeout( () => { document.bgColor = "414141"; }, 200 );
+                    setTimeout( () => { document.bgColor = "5F5F5F"; }, 300 );
+                    setTimeout( () => { document.bgColor = "B4B4B4"; }, 400 );
+                    setTimeout( () => { document.bgColor = "white";  }, 500 );
+                    setTimeout( () => { document.bgColor = "B4B4B4"; }, 600 );
+                    setTimeout( () => { document.bgColor = "5F5F5F"; }, 700 );
+                    setTimeout( () => { document.bgColor = "414141"; }, 800 );
+
+                    if( dir == "d" ) {
+                        setTimeout( () => {
+                            document.bgColor = "black";
+                            self.location    = "WKW6.htm";
+                        }, 900 );
+                    }
+
+                    if( dir == "u" ) {
+                        setTimeout( () => {
+                            document.bgColor = "black";
+                            self.location    = "WKW1.htm";
+                        }, 900 );
+                    }
+
+                    if( dir == "l" ) {
+                        setTimeout( () => {
+                            document.bgColor = "black";
+                            self.location    = "WKW4.htm";
+                        }, 900 );
+                    }
+
+                    if( dir == "r" ) {
+                        setTimeout( () => {
+                            document.bgColor = "black";
+                            self.location    = "WKW13.htm";
+                        }, 900 );
+                    }
+
+                    if( dir == "up" ) {
+                        setTimeout( () => {
+                            document.bgColor = "black";
+                            self.location    = "WKW3F2.htm";
+                        }, 900 );
+                    }
+
+                    //NOTE: never called, also doesn't go somewhere sensible
+                    if( dir == "dn" ) {
+                        setTimeout( () => {
+                            document.bgColor = "black";
+                            self.location    = "WKW3.htm";
+                        }, 900 );
+                    }
+                }
+            </script>
+        </p>
+        <p>
+            <!--This script handles scenery: IE trees-->
+            <script language="JavaScript">
+                //Wheat
+
+                //Trees
+
+                makeTiles( "../graphics/wall/GateC2.gif",              15, 12, "",    "Wall"    );
+
+                //Light
+                makeTiles( "../graphics/elevation_light/Side_2.gif",   11,  9, "L1",  "surface" );
+                makeTiles( "../graphics/elevation_light/Side_2.gif",   12,  9, "L2",  "surface" );
+                makeTiles( "../graphics/elevation_light/Side_2.gif",   13,  9, "L3",  "surface" );
+                makeTiles( "../graphics/elevation_light/Side_2.gif",   14,  9, "L4",  "surface" );
+
+                makeTiles( "../graphics/elevation_light/Side_1.gif",   10, 10, "L5",  "surface" );
+                makeTiles( "../graphics/elevation_light/Side_3.gif",   15, 10, "L6",  "surface" );
+                makeTiles( "../graphics/elevation_light/Side_4.gif",   11, 11, "L7",  "surface" );
+                makeTiles( "../graphics/elevation_light/Side_4.gif",   12, 11, "L8",  "surface" );
+                makeTiles( "../graphics/elevation_light/Side_4.gif",   13, 11, "L9",  "surface" );
+                makeTiles( "../graphics/elevation_light/Side_4.gif",   14, 11, "L10", "surface" );
+                makeTiles( "../graphics/elevation_light/light.jpg",    11, 10, "L11", "surface" );
+                makeTiles( "../graphics/elevation_light/light.jpg",    12, 10, "L12", "surface" );
+                makeTiles( "../graphics/elevation_light/light.jpg",    13, 10, "L13", "surface" );
+                makeTiles( "../graphics/elevation_light/light.jpg",    14, 10, "L14", "surface" );
+                makeTiles( "../graphics/elevation_light/Corner_2.gif", 15,  9, "L15", "surface" );
+                makeTiles( "../graphics/elevation_light/Corner_1.gif", 10,  9, "L16", "surface" );
+                makeTiles( "../graphics/elevation_light/Corner_3.gif", 15, 11, "L17", "surface" );
+                makeTiles( "../graphics/elevation_light/Corner_4.gif", 10, 11, "L18", "surface" );
+
+                elevation( "L1", 25 );
+                elevation( "L2", 25 );
+                elevation( "L3", 25 );
+                elevation( "L4", 25 );
+                elevation( "L5", 25 );
+                elevation( "L6", 25 );
+                elevation( "L7", 25 );
+                elevation( "L8", 25 );
+                elevation( "L9", 25 );
+                elevation( "L10",25 );
+                elevation( "L11",30 );
+                elevation( "L12",30 );
+                elevation( "L13",30 );
+                elevation( "L14",30 );
+                elevation( "L15",25 );
+                elevation( "L16",25 );
+                elevation( "L17",25 );
+                elevation( "L18",25 );
+
+                //NOTE: Making the player in the scenery script here for some reason?
+                //Character
+                makeTiles( "../graphics/items/I000.gif", 1, 1, "arrow", "surface" );
+                makeTiles( "../CharShadow.gif",            special.lastX, special.lastY, "Shadow", "Play" );
+                makeTiles( downMoves[0].src,               special.lastX, special.lastY, "Player", "Play" );
+                makeTiles( special.equipGloves.rot[1].src, special.lastX, special.lastY, "gloves", "Play" );
+                makeTiles( special.equipVest  .rot[1].src, special.lastX, special.lastY, "vest",   "Play" );
+                makeTiles( special.equipLegs  .rot[1].src, special.lastX, special.lastY, "legs",   "Play" );
+                makeTiles( special.equipWeapon.rot[1].src, special.lastX, special.lastY, "weapon", "Play" );
+                makeTiles( special.equipShield.rot[1].src, special.lastX, special.lastY, "shield", "Play" );
+                makeTiles( special.equipCape  .rot[1].src, special.lastX, special.lastY, "cape",   "Play" );
+                makeTiles( special.equipHelmet.rot[1].src, special.lastX, special.lastY, "helmet", "Play" );
+
+                makeEnemy( "../computer/rat.gif",      7, 11,  3,  1,  1,  10, "rat"    );
+                makeEnemy( "../computer/rat.gif",     13,  3,  3,  1,  1,  10, "rat"    );
+                makeEnemy( "../computer/farmer1.gif", 11,  6, 27, 10, 14, 900, "farmer" );
+
+                //Elevation Light and shadow effect
+                elevation( "Shadow", 20 );
+
+                makeTiles( "../graphics/scenery/S000.gif", 9,  9, "", "S000" );
+
+                makeTiles( "../graphics/scenery/S000.gif", 3,  7, "", "S000" ); //NOTE: duplicate tree below
+                makeTiles( "../graphics/scenery/S000.gif", 5,  7, "", "S000" );
+                makeTiles( "../graphics/scenery/S000.gif", 7,  7, "", "S000" );
+
+                makeTiles( "../graphics/scenery/S000.gif", 3,  9, "", "S000" ); //NOTE: duplicate tree below
+                makeTiles( "../graphics/scenery/S000.gif", 5,  9, "", "S000" );
+                makeTiles( "../graphics/scenery/S000.gif", 7,  9, "", "S000" );
+
+                makeTiles( "../graphics/scenery/S000.gif", 3,  5, "", "S000" );
+                makeTiles( "../graphics/scenery/S000.gif", 3,  3, "", "S000" );
+                makeTiles( "../graphics/scenery/S000.gif", 3,  1, "", "S000" );
+
+                makeTiles( "../graphics/scenery/S000.gif", 1,  5, "", "S000" );
+                makeTiles( "../graphics/scenery/S000.gif", 1,  3, "", "S000" );
+                makeTiles( "../graphics/scenery/S000.gif", 1,  1, "", "S000" );
+
+                makeTiles( "../graphics/scenery/S000.gif", 1,  7, "", "S000" );
+                makeTiles( "../graphics/scenery/S000.gif", 1,  9, "", "S000" );
+                makeTiles( "../graphics/scenery/S000.gif", 1, 11, "", "S000" );
+
+                makeTiles( "../graphics/scenery/S000.gif", 3,  7, "", "S000" ); //NOTE: BUG here, made a second tree that overlaps with previous tree at 3, 7
+                makeTiles( "../graphics/scenery/S000.gif", 3,  9, "", "S000" ); //NOTE: Ditto
+                makeTiles( "../graphics/scenery/S000.gif", 3, 11, "", "S000" );
+
+                //Interior Scenery
+                makeTiles( "../graphics/wall/WoodDoor.jpg", 10, 7, "door", "Wall" );
+                makeTiles( "../graphics/scenery/" + ( ( special.flourInChute == 1 ) ? "S045" : "S039" ) + ".gif", 10, 5, "", ( ( special.flourInChute == 1 ) ? "S045" : "S039" ) );
+                //Roof
+                document.write( "<DIV id='roofs'>" );
+                makeTiles( "../graphics/roof/Roof_Corner_1.gif", 12,  3, "", "roof" );
+                makeTiles( "../graphics/roof/Roof_Corner_2.gif", 12,  7, "", "roof" );
+                makeTiles( "../graphics/roof/Roof_Corner_3.gif",  8,  7, "", "roof" );
+                makeTiles( "../graphics/roof/Roof_Corner_4.gif",  8,  3, "", "roof" );
+                makeTiles( "../graphics/roof/Roof_Side_1.gif",    9,  3, "", "roof" );
+                makeTiles( "../graphics/roof/Roof_Side_1.gif",   10,  3, "", "roof" );
+                makeTiles( "../graphics/roof/Roof_Side_1.gif",   11,  3, "", "roof" );
+                makeTiles( "../graphics/roof/Roof_Side_2.gif",   12,  4, "", "roof" );
+                makeTiles( "../graphics/roof/Roof_Side_2.gif",   12,  5, "", "roof" );
+                makeTiles( "../graphics/roof/Roof_Side_2.gif",   12,  6, "", "roof" );
+                makeTiles( "../graphics/roof/Roof_Side_3.gif",    9,  7, "", "roof" );
+                makeTiles( "../graphics/roof/Roof_Side_3.gif",   10,  7, "", "roof" );
+                makeTiles( "../graphics/roof/Roof_Side_3.gif",   11,  7, "", "roof" );
+                makeTiles( "../graphics/roof/Roof_Side_4.gif",    8,  4, "", "roof" );
+                makeTiles( "../graphics/roof/Roof_Side_4.gif",    8,  5, "", "roof" );
+                makeTiles( "../graphics/roof/Roof_Side_4.gif",    8,  6, "", "roof" );
+
+                makeTiles("../graphics/roof/RoofWhole.jpg",       9,  4, "", "roof" );
+                makeTiles("../graphics/roof/RoofWhole.jpg",       9,  5, "", "roof" );
+                makeTiles("../graphics/roof/RoofWhole.jpg",       9,  6, "", "roof" );
+                makeTiles("../graphics/roof/RoofWhole.jpg",      10,  4, "", "roof" );
+                makeTiles("../graphics/roof/RoofWhole.jpg",      10,  5, "", "roof" );
+                makeTiles("../graphics/roof/RoofWhole.jpg",      10,  6, "", "roof" );
+                makeTiles("../graphics/roof/RoofWhole.jpg",      11,  4, "", "roof" );
+                makeTiles("../graphics/roof/RoofWhole.jpg",      11,  5, "", "roof" );
+                makeTiles("../graphics/roof/RoofWhole.jpg",      11,  6, "", "roof" );
+
+                for( i = 0; i <= document.images.length - 1; i++ ) {
+                    document.images[i].onmouseover = () => { newMessage( '' + this.style.pixelLeft / 30 + ', ' + this.style.pixelTop / 30 ); };
+                }
+
+                document.write( "</DIV>" );
+                roofs.style.visibility = "hidden";
+            </script>
+        </p>
+        <p>
+            <!--This script handles messaging-->
+            <script language="JavaScript">
+                //Messsaging System
+                function newMessage( text ) {
+                    Message.innerHTML='<font color="#FFFFFF" size="2" face="Arial"><strong>'+text+'</strong></font>'
+                }
+            </script>
+        </p>
+        <p>
+           <!--This script handles Door Opening-->
+            <script language="JavaScript">
+                function opendoor() {
+                    if(
+                        document.images['Player'].style.pixelLeft == event.target.style.pixelLeft - 30 ||
+                        document.images['Player'].style.pixelLeft == event.target.style.pixelLeft + 30 ||
+                        document.images['Player'].style.pixelTop  == event.target.style.pixelTop  - 30 ||
+                        document.images['Player'].style.pixelTop  == event.target.style.pixelTop  + 30
+                    ) {
+                        if( event.target.src.indexOf( "WoodDoor.jpg" ) != -1 ) {
+                            event.target.src  = "../graphics/wall/WoodDoor.gif";
+                            event.target.type = "surface";
+                        } else {
+                            event.target.src  = "../graphics/wall/WoodDoor.jpg";
+                            event.target.type = "Wall";
+                        }
+                    } else {
+                        newMessage( "Not close enough" );
+                    }
+                }
+                door.onclick = opendoor;
+            </script>
+        </p>
+        <p>
+            <!--This script handles collecting items-->
+            <script language="JavaScript" src="../item.js"></script>
+        </p>
+        <p>
+            <!--This script handles talk from the player to the computer.-->
+            <script language="JavaScript">
+                function talkReaction( num ) {
+                    if( num ==  1 ) {}
+                    if( num ==  2 ) {}
+                    if( num ==  3 ) {}
+                    if( num ==  4 ) {}
+                    if( num ==  5 ) {}
+                    if( num ==  6 ) {}
+                    if( num ==  7 ) {}
+                    if( num ==  8 ) {}
+                    if( num ==  9 ) {}
+                    if( num == 10 ) {}
+                    Message.style.position  = "absolute";
+                    Message.style.pixelLeft = 0;
+                    Message.style.pixelTop  = document.body.clientHeight - Message.clientHeight;
+                }
+            </script>
+        </p>
+        <p>
+            <!--This script handles combat.-->
+            <script language="JavaScript" src="../combat.js"></script>
+        </p>
+        <p>
+            <!--This script creates random items after an enemy dies.-->
+            <script language="JavaScript">
+                function randomItem() {
+                    var r = Math.floor( Math.random() * randomItem.arguments.length );
+                    theItem      = {};
+                    theItem.src  = "../graphics/items/" + randomItem.arguments[r] + ".gif";
+                    theItem.type = "" + randomItem.arguments[r];
+                    return theItem;
+                }
+            </script>
+        </p>
+        <p>
+            <!--This script handles scenery reactions.-->
+            <script language="JavaScript" src="../scenery.js"></script>
+        </p>
+    </body>
+</html>

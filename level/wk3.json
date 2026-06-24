@@ -1,0 +1,161 @@
+{
+    "id":   "wk3",
+    "name": "White Knight's Castle",
+    "layers": [
+        {
+            "name": "ground",
+            "zIndex": 0,
+            "tiles": [
+                [    1,    1,    1,    1,    1,    1,    1,    1,    1,    1,    3,    0,    0,    0,    0 ],
+                [    1,    1,    1,    1,    1,    1,    1,    1,    1,    1,    3,    0,    0,    0,    0 ],
+                [    1,    1,    1,    1,    1,    1,    1,    1,    1,    1,    3,    0,    0,    0,    0 ],
+                [    1,    1,    1,    1,    1,    1,    1,    1,    1,    1,    3,    0,    0,    0,    0 ],
+                [    1,    1,    1,    1,    1,    1,    1,    1,    1,    1,    3,    0,    0,    0,    0 ],
+                [    1,    1,    1,    1,    1,    1,    1,    1,    1,    1,    3,    0,    0,    0,    0 ],
+                [    1,    1,    1,    1,    1,    1,    1,    1,    1,    1,    3,    0,    0,    0,    0 ],
+                [    1,    1,    1,    1,    1,    1,    1,    1,    1,    1,    3,    0,    0,    0,    0 ],
+                [    1,    1,    1,    1,    1,    1,    1,    1,    1,    1,    3,    3,    3,    3,    0 ],
+                [    1,    1,    1,    1,    1,    1,    1,    1,    1,    1,    3,    2,    2,    3,    0 ],
+                [    3,    1,    3,    1,    1,    1,    1,    1,    1,    1,    2,    2,    2,    3,    0 ],
+                [    3,    0,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3,    0 ]
+            ]
+        },
+        {
+            "name": "road",
+            "zIndex": 0,
+            "tiles": [
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+            ]
+        },
+        {
+            "name": "roof",
+            "zIndex": 5,
+            "tiles": [
+                [    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    5, null, null, null, null ],
+                [    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    5, null, null, null, null ],
+                [    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    5, null, null, null, null ],
+                [    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    5, null, null, null, null ],
+                [    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    5, null, null, null, null ],
+                [    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    5, null, null, null, null ],
+                [    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    5, null, null, null, null ],
+                [    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    5, null, null, null, null ],
+                [    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    6,    6,    9, null ],
+                [    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    5, null ],
+                [    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    5, null ],
+                [    8,    8,    8,    8,    8,    8,    8,    8,    8,    8,    8,    8,    8,   12, null ]
+            ]
+        }
+    ],
+    "entities": [
+        {
+            "id":     "guide",
+            "name":   "guide",
+            "x":      11,
+            "y":      11,
+            "zIndex":  0,
+            "facing":  2
+        },
+        {
+            "id":     "scenery",
+            "x":       12,
+            "y":        1,
+            "sid":     27
+        },
+        {
+            "id":     "scenery",
+            "x":       12,
+            "y":        3,
+            "sid":     27
+        },
+        {
+            "id":     "scenery",
+            "x":       12,
+            "y":        5,
+            "sid":     27
+        },
+        {
+            "id":     "scenery",
+            "x":       12,
+            "y":        7,
+            "sid":     27
+        },
+        {
+            "id":      "ladder",
+            "x":       13,
+            "y":       10,
+            "level":   "wk3f2"
+        },
+        {
+            "id":        "door",
+            "x":          2,
+            "y":         11,
+            "hoverTips": true
+        }
+    ],
+    "dialogues": [
+        {
+            "id": "guide",
+            "nodes": [
+                {
+                    "id": 1,
+                    "message": "Hi! Do you want to take the beginner's test?",
+                    "responses": [
+                        {
+                            "message": "OK Why not",
+                            "nextID": 2
+                        },
+                        {
+                            "message": "Well I dont know...",
+                            "nextID": 3
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "message": "OK, Cool! If you complete the test youll get a nice prize! Step right up.",
+                    "action": "remove_guide"
+                },
+                {
+                    "id": 3,
+                    "message": " If you complete the test, youll get a COOL PRIZE!!",
+                    "responses": [
+                        {
+                            "message": "Really? OK",
+                            "nextID": 2
+                        },
+                        {
+                            "message": "No I dont want to play",
+                            "nextID": 4
+                        }
+                    ]
+                },
+                {
+                    "id": 4,
+                    "message": "OK. Please come again"
+                },
+                {
+                    "id": 5,
+                    "message": "Oh, Excuse me."
+                }
+            ]
+        }
+    ],
+    "script": "wk3",
+    "nextLevel": [
+        "wkm6",
+        "wk1",
+        "wk2",
+        "wkm2"
+    ]
+}

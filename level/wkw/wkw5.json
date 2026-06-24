@@ -1,0 +1,155 @@
+{
+    "id":   "wkw5",
+    "name": "White Knight Kingdom",
+    "layers": [
+        {
+            "name": "ground",
+            "zIndex": 0,
+            "tiles": [
+                [   59,   59,   59,   59,   59,   59,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [   59,   59,   59,   59,   59,   59,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [   59,   59,   59,   59,   59,   59,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [   59,   59,   59,   59,   59,   59,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [   59,   59,   59,   59,   59,   59,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    3,    3,    3,    3,    3,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    3,    2,    2,    2,    3,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    3,    3,    1,    3,    3,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    3,    1,    1,    1,    3,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    3,    1,    1,    1,    3,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    3,    3,    3,    3,    3,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ]
+            ]
+        },
+        {
+            "name": "road",
+            "zIndex": 0,
+            "tiles": [
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null,   24,   19,   19,   19,   19,   19,   19,   19,   19,   19,   19,   19,   19 ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+            ]
+        },
+        {
+            "name": "fences",
+            "zIndex": 3,
+            "tiles": [
+                [ null, null, null, null, null, null,   17, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null,   17, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null,   17, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null,   17, null, null, null, null, null, null, null, null ],
+                [   14,   14,   14,   14,   14,   14,   16, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [   17, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+            ]
+        },
+        {
+            "name": "roof",
+            "zIndex": 5,
+            "tiles": [
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [   10,    6,    6,    6,    9, null, null, null, null, null, null, null, null, null, null ],
+                [   11,    8,    8,    8,   12, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [   10,    6,    6,    6,    9, null, null, null, null, null, null, null, null, null, null ],
+                [    7,    4,    4,    4,    5, null, null, null, null, null, null, null, null, null, null ],
+                [    7,    4,    4,    4,    5, null, null, null, null, null, null, null, null, null, null ],
+                [   11,    8,    8,    8,   12, null, null, null, null, null, null, null, null, null, null ]
+            ]
+        }
+    ],
+    "entities": [
+        {
+            "id":     "item",
+            "x":       2,
+            "y":       7,
+            "item":   58,
+            "amount":  1
+        },
+        {
+            "id":     "item",
+            "x":       4,
+            "y":       7,
+            "item":   58,
+            "amount":  1
+        },
+        {
+            "id":     "item",
+            "x":        2,
+            "y":       11,
+            "item":   159,
+            "amount":   1
+        },
+        {
+            "id":     "farmer3",
+            "x":        4,
+            "y":       10
+        },
+        {
+            "id":  "potato",
+            "x":    1,
+            "y":    2
+        },
+        {
+            "id":  "potato",
+            "x":    3,
+            "y":    2
+        },
+        {
+            "id":  "potato",
+            "x":    5,
+            "y":    2
+        },
+        {
+            "id":  "potato",
+            "x":    1,
+            "y":    4
+        },
+        {
+            "id":  "potato",
+            "x":    3,
+            "y":    4
+        },
+        {
+            "id":  "potato",
+            "x":    5,
+            "y":    4
+        },
+        {
+            "id": "door",
+            "x":   3,
+            "y":   9
+        }
+    ],
+    "nextLevel": [
+        "wkw/wkw6",
+        "wkw/wkw4",
+        null,
+        "wkw/wkw10"
+    ],
+    "roofRegions": [
+        {
+            "minX":  3,
+            "minY":  8,
+            "maxX":  4,
+            "maxY":  9
+        }
+    ]
+}

@@ -1,0 +1,139 @@
+{
+    "id":   "wkw9",
+    "name": "White Knight Kingdom",
+    "layers": [
+        {
+            "name": "ground",
+            "zIndex": 0,
+            "tiles": [
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ]
+            ]
+        },
+        {
+            "name": "road",
+            "zIndex": 0,
+            "tiles": [
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null,   19,   19,   19,   19,   19,   19 ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+            ]
+        },
+        {
+            "name": "fences",
+            "zIndex": 3,
+            "tiles": [
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   15,   14,   14,   14,   14,   14,   14,   14,   18, null, null, null, null, null ],
+                [ null,   17, null, null, null, null, null, null, null,   17, null, null, null, null, null ],
+                [ null,   17, null, null, null, null, null, null, null,   17, null, null, null, null, null ],
+                [ null,   17, null, null, null, null, null, null, null,   17, null, null, null, null, null ],
+                [ null,   17, null, null, null, null, null, null, null,   17, null, null, null, null, null ],
+                [ null,   17, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   17, null, null, null, null, null, null, null,   17, null, null, null, null, null ],
+                [ null,   17, null, null, null, null, null, null, null,   17, null, null, null, null, null ],
+                [ null,   17, null, null, null, null, null, null, null,   17, null, null, null, null, null ],
+                [ null,   13,   14,   14,   14,   14,   14,   14,   14,   16, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+            ]
+        }
+    ],
+    "entities": [
+        {
+            "id":     "cow",
+            "x":       3,
+            "y":       6,
+            "zIndex":  0
+        },
+        {
+            "id":     "cow",
+            "x":       8,
+            "y":       4,
+            "zIndex":  0
+        },
+        {
+            "id":     "cow",
+            "x":       8,
+            "y":       9,
+            "zIndex":  0
+        },
+        {
+            "id":     "cow",
+            "x":       9,
+            "y":       6,
+            "zIndex":  0
+        },
+        {
+            "id":     "cow",
+            "x":       3,
+            "y":      10,
+            "zIndex":  0
+        },
+        {
+            "id":     "cow",
+            "x":       6,
+            "y":       8,
+            "zIndex":  0
+        },
+        {
+            "id":     "cow",
+            "x":       5,
+            "y":       6,
+            "zIndex":  0
+        },
+        {
+            "id":     "cow",
+            "x":       9,
+            "y":       8,
+            "zIndex":  0
+        },
+        {
+            "id":     "cow",
+            "x":       3,
+            "y":       3,
+            "zIndex":  0
+        },
+        {
+            "id":     "farmer1",
+            "x":      11,
+            "y":       8,
+            "zIndex":  0
+        },
+        {
+            "id":     "farmer1",
+            "x":       4,
+            "y":       3,
+            "zIndex":  0
+        },
+        {
+            "id":     "tree",
+            "x":       6,
+            "y":       7
+        }
+    ],
+    "nextLevel": [
+        "wkw/wkw8",
+        "wkw/wkw10",
+        null,
+        null
+    ]
+}

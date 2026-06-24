@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Remember Items</title>
+    </head>
+    <body bgcolor="#000000">
+        <p>
+            <input type="button" name="B1" value="Load" id="loadgame" onclick="readCookie(); this.disabled=1">
+            <input type="button" name="B2" value="Save" id="savegame" onclick="rememberCookie()">
+            <input type="button" name="B2" value="New Player" id="newplayer" onclick="playerselect.style.visibility=&quot;visible&quot;; alert(&quot;Select your character below.&quot;)">
+            <script type="text/javascript">
+                "use strict";
+
+                const special = parent.frames[0];
+
+                function newMessage() {
+                    //Stop error?
+                }
+
+                if( special.saveloaded ) {
+                    loadgame.disabled  = 1;
+                    newplayer.disabled = 1;
+                } else {
+                    savegame.disabled = 1;
+                }
+
+                if( document.cookie == "" ) {
+                    savegame.disabled = 1;
+                    loadgame.disabled = 1;
+                    alert( "Welcome to Dunescape!\n Your computer tells me you are new to Dunescape. Press the New Player button,\n then select a character graphic." );
+                }
+
+                function rememberCookie() {
+                    const d = new Date();
+                    d.setTime( d.getTime() + ( 90000 * 60 * 60 * 24 * 30 ) );
+                    document.cookie = "itms=" + special.document.images['I1'].type  + " "
+                                              + special.document.images['I2'].type  + " "
+                                              + special.document.images['I3'].type  + " "
+                                              + special.document.images['I4'].type  + " "
+                                              + special.document.images['I5'].type  + " "
+                                              + special.document.images['I6'].type  + " "
+                                              + special.document.images['I7'].type  + " "
+                                              + special.document.images['I8'].type  + " "
+                                              + special.document.images['I9'].type  + " "
+                                              + special.document.images['I10'].type + " "
+                                              + special.document.images['I11'].type + " "
+                                              + special.document.images['I12'].type + " "
+                                              + special.document.images['I13'].type + " "
+                                              + special.document.images['I14'].type + " "
+                                              + special.document.images['I15'].type + " "
+                                              + special.document.images['I16'].type + " "
+                                              + special.document.images['I17'].type + " "
+                                              + special.document.images['I18'].type + " "
+                                              + special.document.images['I19'].type + " "
+                                              + special.document.images['I20'].type + " "
+                                              + special.document.images['I21'].type + " "
+                                              + special.document.images['I22'].type + " "
+                                              + special.document.images['I23'].type + " "
+                                              + special.document.images['I24'].type + " "
+                                              + special.document.images['I25'].type + " "
+                                              + special.document.images['I26'].type + " "
+                                              + special.document.images['I27'].type + " "
+                                              + special.document.images['I28'].type + " "
+                                              + special.document.images['I29'].type + " "
+                                              + special.document.images['I30'].type + "; expires=" + d.toGMTString();
+                    equips.rememberCookie();
+
+                    savegame.disabled=1
+                    alert("Game Saved.\nThe game will now close.")
+                    parent.close()
+                }
+
+                function readCookie() {
+                    const savedItem = {};
+                    const cookie = document.cookie;
+                    const special = special;
+                    let id;
+                    equips.readCookie();
+                    const abxd = cookie.indexOf( "itms" );
+
+                    //First Item
+                    id = cookie.substring( abxd + 5, abxd + 9 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Second Item
+                    id = cookie.substring( abxd + 10, abxd + 14 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Third item
+                    id = cookie.substring( abxd + 15, abxd + 19 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Fourth Item
+                    id = cookie.substring( abxd + 20, abxd + 24 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Fifth Item
+                    id = cookie.substring( abxd + 25, abxd + 29 )
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Sixth Item
+                    id = cookie.substring( abxd + 30, abxd + 34 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Seventh Item
+                    id = cookie.substring( abxd + 35, abxd + 39 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Eigth Item
+                    id = cookie.substring( abxd + 40, abxd + 44 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Ninth Item
+                    id = cookie.substring( abxd + 45, abxd + 49 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Tenth Item
+                    id = cookie.substring( abxd + 50, abxd + 54 )
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Eleventh Item
+                    id = document.cookie.substring( abxd + 55, abxd + 59 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Twelth Item
+                    id = document.cookie.substring( abxd + 60, abxd + 64 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Thirteenth Item
+                    id = cookie.substring( abxd + 65, abxd + 69 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Fourteenth Item
+                    id = cookie.substring( abxd + 70, abxd + 74 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Fifthteenth Item
+                    id = cookie.substring( abxd + 75, abxd + 79 );
+                    savedItem.type = id;
+                    savedItem.src = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Sixteenth Item
+                    id = cookie.substring( abxd + 80, abxd + 84 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Seventeenth Item
+                    id = cookie.substring( abxd + 85, abxd + 89 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Eightteenth Item
+                    id = cookie.substring( abxd + 90, abxd + 94 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Nineteenth Item
+                    id = cookie.substring( abxd + 95, abxd + 99 );
+                    savedItem.type = id;
+                    savedItem.src = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Twentyth Item
+                    id = cookie.substring( abxd + 100, abxd + 104 );
+                    savedItem.type = id;
+                    savedItem.src = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Twentyfirst Item
+                    id = cookie.substring( abxd + 105, abxd + 109 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Twentysecond Item
+                    id = cookie.substring( abxd + 110, abxd + 114 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Twentythird Item
+                    id = cookie.substring( abxd + 115, abxd + 119 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Twentyforth Item
+                    id = cookie.substring( abxd + 120, abxd + 124 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Twentyfifth Item
+                    id = cookie.substring( abxd + 125, abxd + 129 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif"
+
+                    special.recieveItems( savedItem );
+
+                    //Twentysixth Item
+                    id = cookie.substring( abxd + 130, abxd + 134 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Twentyseventh Item
+                    id = cookie.substring( abxd + 135, abxd + 139 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+                    
+                    special.recieveItems( savedItem );
+
+                    //Twentyeighth Item
+                    id = cookie.substring( abxd + 140, abxd + 144 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Twentyninth Item
+                    id = cookie.substring( abxd + 145, abxd + 149 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    //Thirthth Item! Horray!
+                    id = cookie.substring( abxd + 150, abxd + 154 );
+                    savedItem.type = id;
+                    savedItem.src  = "graphics/items/" + id + ".gif";
+
+                    special.recieveItems( savedItem );
+
+                    savegame.disabled = 1;
+                    loadgame.disabled = 1;
+                    newplayer.disabled = 1;
+                    alert( "Have fun!" );
+                    window.location = "dunescape.html";
+                    special.saveloaded = 1;
+                }
+
+                function charchoose() {
+                    alert( "Hi! Thanks for playing Dunescape." );
+                    alert( "Make sure you save your game when you are done playing!" );
+                    special.saveloaded = 1;
+                    savegame.disabled  = 1;
+                    loadgame.disabled  = 1;
+                    newplayer.disabled = 1;
+                    
+                    window.location.href = "level/dunescape.html";
+                }
+            </script>
+        </p>
+        <p>
+            <div style="visibility: hidden;" id="playerselect">
+                <img src="CharacterFront.gif"    width="30" height="30" id="Player" onclick="special.playertype=&quot;&quot;;    charchoose()">
+                <img src="CharacterFront-01.gif" width="30" height="30"             onclick="special.playertype=&quot;-01&quot;; charchoose()">
+            </div>
+            <iframe width="31" height="31" src="iremeq.htm" id="equips" style="visibility: hidden">
+            </iframe>
+        </p>
+
+        <p>
+            <a style='visibility: hidden;'>
+                <img src="CharacterFront.gif" width="30" height="30" id="neck"   onclick="special.playertype=&quot;&quot;; charchoose()">
+                <img src="CharacterFront.gif" width="30" height="30" id="helmet" onclick="special.playertype=&quot;&quot;; charchoose()">
+                <img src="CharacterFront.gif" width="30" height="30" id="shield" onclick="special.playertype=&quot;&quot;; charchoose()">
+                <img src="CharacterFront.gif" width="30" height="30" id="weapon" onclick="special.playertype=&quot;&quot;; charchoose()">
+                <img src="CharacterFront.gif" width="30" height="30" id="gloves" onclick="special.playertype=&quot;&quot;; charchoose()">
+                <img src="CharacterFront.gif" width="30" height="30" id="vest"   onclick="special.playertype=&quot;&quot;; charchoose()">
+                <img src="CharacterFront.gif" width="30" height="30" id="legs"   onclick="special.playertype=&quot;&quot;; charchoose()">
+                <img src="CharacterFront.gif" width="30" height="30" id="cape"   onclick="special.playertype=&quot;&quot;; charchoose()">
+            </a>
+        </p>
+    </body>
+</html>

@@ -1,0 +1,448 @@
+{
+    "id":   "wkw1",
+    "name": "White Knight Kingdom",
+    "layers": [
+        {
+            "name": "ground",
+            "zIndex": 0,
+            "tiles": [
+                [   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44 ],
+                [   48,   48,   48,   48,   48,   48,   48,   48,   48,   48,   48,   48,   48,   48,   48 ],
+                [    0,    0,    3,    3,    3,    3,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    3,    1,    1,    3,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    3,    1,    1,    3,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    3,    1,    3,    3,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ]
+            ]
+        },
+        {
+            "name": "road",
+            "zIndex": 0,
+            "tiles": [
+                [ null,   31, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   33, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null,   20, null, null, null, null, null, null, null, null, null, null, null ],
+                [   19,   29,   19,   22, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+            ]
+        },
+        {
+            "name": "roof",
+            "zIndex": 5,
+            "tiles": [
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null,   10,    6,    6,    9, null, null, null, null, null, null, null, null, null ],
+                [ null, null,    7,    4,    4,    5, null, null, null, null, null, null, null, null, null ],
+                [ null, null,    7,    4,    4,    5, null, null, null, null, null, null, null, null, null ],
+                [ null, null,   11,    8,    8,   12, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+            ]
+        }
+    ],
+    "entities": [
+        {
+            "id": "spider",
+            "x":  14,
+            "y":   4
+        },
+        {
+            "id": "spider",
+            "x":   4,
+            "y":  11
+        },
+        {
+            "id": "spider",
+            "x":  10,
+            "y":  11
+        },
+        {
+            "id": "spider",
+            "x":  13,
+            "y":   9
+        },
+        {
+            "id": "spider",
+            "x":   7,
+            "y":   8
+        },
+        {
+            "id": "rat",
+            "x":   5,
+            "y":   5
+        },
+        {
+            "id": "rat",
+            "x":   6,
+            "y":   7
+        },
+        {
+            "id":   "shield-store-shopkeeper",
+            "name": "shield-store-shopkeeper",
+            "x":   4,
+            "y":   4
+        },
+        {
+            "id": "woodsman",
+            "name": "woodsman",
+            "x":   14,
+            "y":   8
+        },
+        {
+            "id":    "portal",
+            "x":     10,
+            "y":     10,
+            "level": "wkw/wkdun01"
+        },
+        {
+            "id": "door",
+            "x":   4,
+            "y":   6
+        },
+        {
+            "id":  "scenery",
+            "x":    4,
+            "y":    4,
+            "sid": 21
+        },
+        {
+            "id":  "scenery",
+            "x":    5,
+            "y":    4,
+            "sid": 21
+        },
+        {
+            "id":      "hanging-sign",
+            "x":        5,
+            "y":        6,
+            "message": "Shield Shop"
+        },
+        {
+            "id":  "scenery",
+            "x":   13,
+            "y":    8,
+            "sid": 36
+        },
+        {
+            "id":  "exploding-tree",
+            "x":   12,
+            "y":    4
+        },
+        {
+            "id":  "tree",
+            "x":    8,
+            "y":   10
+        },
+        {
+            "id":  "exploding-tree",
+            "x":   14,
+            "y":    3
+        },
+        {
+            "id":  "tree",
+            "x":   12,
+            "y":   11
+        },
+        {
+            "id":  "tree",
+            "x":   14,
+            "y":    7
+        },
+        {
+            "id":  "tree",
+            "x":    5,
+            "y":   11
+        },
+        {
+            "id":  "tree",
+            "x":    10,
+            "y":     9
+        },
+        {
+            "id":  "tree",
+            "x":    1,
+            "y":    3
+        },
+        {
+            "id":  "exploding-tree",
+            "x":    7,
+            "y":    3
+        },
+        {
+            "id":  "tree",
+            "x":    3,
+            "y":    7
+        },
+        {
+            "id":  "tree",
+            "x":    5,
+            "y":    8
+        },
+        {
+            "id":  "tree",
+            "x":    3,
+            "y":   11
+        },
+        {
+            "id":  "exploding-tree",
+            "x":    9,
+            "y":    4
+        },
+        {
+            "id":  "tree",
+            "x":   14,
+            "y":    9
+        },
+        {
+            "id":  "fountain",
+            "x":    5,
+            "y":    7
+        }
+    ],
+    "shops": [
+        {
+            "id":   "shieldshop",
+            "name": "Shield Shop",
+            "categories": [
+                "shield"
+            ],
+            "items": [
+                {
+                    "itemStack": {
+                        "item":   21,
+                        "amount":  1
+                    },
+                    "cost": 20
+                },
+                {
+                    "itemStack": {
+                        "item":   22,
+                        "amount":  1
+                    },
+                    "cost": 24
+                },
+                {
+                    "itemStack": {
+                        "item":   23,
+                        "amount":  1
+                    },
+                    "cost": 30
+                },
+                {
+                    "itemStack": {
+                        "item":   24,
+                        "amount":  1
+                    },
+                    "cost": 90
+                },
+                {
+                    "itemStack": {
+                        "item":   25,
+                        "amount":  1
+                    },
+                    "cost": 120
+                },
+                {
+                    "itemStack": {
+                        "item":   26,
+                        "amount":  1
+                    },
+                    "cost": 190
+                }
+            ]
+        },
+        {
+            "id":   "woodsman",
+            "name": "Wood Shop",
+            "categories": [],
+            "items": [
+                {
+                    "itemStack": {
+                        "item":   27,
+                        "amount":  1
+                    },
+                    "cost": 20
+                },
+                {
+                    "itemStack": {
+                        "item":   60,
+                        "amount":  1
+                    },
+                    "cost": 5
+                }
+            ]
+        }
+    ],
+    "dialogues": [
+        {
+            "id": "shield-store-shopkeeper",
+            "nodes": [
+                {
+                    "id": 1,
+                    "message": "Hi. Would you like to buy a shield?",
+                    "responses": [
+                        {
+                            "message": "Yes",
+                            "nextID": 2
+                        },
+                        {
+                            "message": "No thanks",
+                            "nextID": 3
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "message": "Look at these shields.",
+                    "action": "shieldshop"
+                },
+                {
+                    "id": 3,
+                    "message": "OK. Thanks! Come again :)"
+                }
+            ]
+        },
+        {
+            "id": "woodsman",
+            "nodes": [
+                {
+                    "id": 1,
+                    "message": "Hi. Would you like to talk or trade?",
+                    "responses": [
+                        {
+                            "message": "Talk",
+                            "nextID": 2
+                        },
+                        {
+                            "message": "Trade",
+                            "nextID": 10
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "message": "How are ya today?",
+                    "responses": [
+                        {
+                            "message": "OK I guess",
+                            "nextID": 3
+                        },
+                        {
+                            "message": "Nice hatchet",
+                            "nextID": 4
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "message": "Thats good. Things are not going so good for me.",
+                    "responses": [
+                        {
+                            "message": "Why is that?",
+                            "nextID": 5
+                        },
+                        {
+                            "message": "Im sorry to hear that.",
+                            "nextID": 6
+                        }
+                    ]
+                },
+                {
+                    "id": 4,
+                    "message": "Well, it actually be a pretty plain hatchet."
+                },
+                {
+                    "id": 5,
+                    "message": "Well, I chop the trees down. But there is a problem...",
+                    "responses": [
+                        {
+                            "message": "What's the problem?",
+                            "nextID": 7
+                        },
+                        {
+                            "message": "I'll be on my way then.",
+                            "nextID": 6
+                        }
+                    ]
+                },
+                {
+                    "id": 6,
+                    "message": "Ok. Be off now. Good Luck to ya lad!"
+                },
+                {
+                    "id": 7,
+                    "message": "Odd enough, the trees over by the moat catch on fire when I cut them!",
+                    "responses": [
+                        {
+                            "message": "Wow! Do you know why?",
+                            "nextID": 8
+                        },
+                        {
+                            "message": "Ack! This spot is a little dangerous then...",
+                            "nextID": 6
+                        }
+                    ]
+                },
+                {
+                    "id": 8,
+                    "message": "No. But I dropped my hatchet and heard a clunk!",
+                    "responses": [
+                        {
+                            "message": "What else do you know?",
+                            "nextID": 9
+                        },
+                        {
+                            "message": "Hmm... odd. Ill keep an eye out.",
+                            "nextID": 6
+                        }
+                    ]
+                },
+                {
+                    "id": 9,
+                    "message": "Well, Lake Huzzleplasm is south-east of here. A lot of wizards live there. Ill let you be on your way now."
+                },
+                {
+                    "id": 10,
+                    "message": "Ill show you what I've got.",
+                    "action": "woodsman"
+                },
+                {
+                    "id": 11,
+                    "message": "Remember, Don't use sharp objects on people!"
+                }
+            ]
+        }
+    ],
+    "roofRegions": [
+        {
+            "minX": 4,
+            "minY": 7,
+            "maxX": 5,
+            "maxY": 8
+        }
+    ],
+    "script": "wkw/wkw1",
+    "nextLevel": [
+        "wkw/wkw19",
+        "wkm2",
+        "wkw/wkw2",
+        "wkw/wkw3"
+    ]
+}

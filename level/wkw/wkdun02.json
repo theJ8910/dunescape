@@ -1,0 +1,44 @@
+{
+    "id":   "wkdun02",
+    "name": "Hidden Dungeon",
+    "layers": [
+        {
+            "name": "ground",
+            "zIndex": 0,
+            "tiles": [
+                [ null, null, null, null, null, null, null, null,    3,    3,    3, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null,    3,    2,    3, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null,    3,    2,    3, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null,    3,    2,    3, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null,    3,    2,    3, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null,    3,    2,    3, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null,    3,    2,    3, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null,    3,    2,    3, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null,    3,    2,    3, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null,    3,    2,    3, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null,    3,    2,    3, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null,    3,    3,    3, null, null, null, null ]
+            ]
+        }
+    ],
+    "entities": [
+        {
+            "id":    "ladder",
+            "x":      10,
+            "y":      11,
+            "level": "wkw/wkdun01"
+        },
+        {
+            "id":    "scenery",
+            "x":      10,
+            "y":      1,
+            "sid":    8
+        }
+    ],
+    "nextLevel": [
+        null,
+        null,
+        null,
+        null
+    ]
+}

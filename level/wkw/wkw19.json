@@ -1,0 +1,119 @@
+{
+    "id":   "wkw19",
+    "name": "White Knight Kingdom",
+    "layers": [
+        {
+            "name": "ground",
+            "zIndex": 0,
+            "tiles": [
+                [   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44 ],
+                [   48,   48,   48,   48,   48,   48,   48,   48,   48,   48,   48,   48,   48,   48,   48 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ]
+            ]
+        },
+        {
+            "name": "road",
+            "tiles": [
+                [ null,   57, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   57, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null,   58, null, null,   58, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+            ]
+        }
+    ],
+    "entities": [
+        {
+            "id": "spider",
+            "x":   5,
+            "y":   8
+        },
+        {
+            "id": "spider",
+            "x":  10,
+            "y":   5
+        },
+        {
+            "id": "spider",
+            "x":   3,
+            "y":   6
+        },
+        {
+            "id": "rat",
+            "x":   7,
+            "y":   5
+        },
+        {
+            "id":  "exploding-tree",
+            "x":   11,
+            "y":    3
+        },
+        {
+            "id":  "tree",
+            "x":    8,
+            "y":   10
+        },
+        {
+            "id":  "exploding-tree",
+            "x":   14,
+            "y":    3
+        },
+        {
+            "id":  "tree",
+            "x":   12,
+            "y":   11
+        },
+        {
+            "id":  "tree",
+            "x":   12,
+            "y":    7
+        },
+        {
+            "id":  "exploding-tree",
+            "x":    1,
+            "y":    3
+        },
+        {
+            "id":  "exploding-tree",
+            "x":    4,
+            "y":    3
+        },
+        {
+            "id":  "tree",
+            "x":    3,
+            "y":   11
+        },
+        {
+            "id":  "exploding-tree",
+            "x":    7,
+            "y":    3
+        },
+        {
+            "id":  "tree",
+            "x":   14,
+            "y":    9
+        }
+    ],
+    "nextLevel": [
+        "wkw/wkw23",
+        "wkm2",
+        "wkw/wkw1",
+        "wkw/wkw3"
+    ]
+}

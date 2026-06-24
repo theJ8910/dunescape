@@ -1,0 +1,189 @@
+{
+    "id":   "wkw24",
+    "name": "Archer's Outlook",
+    "layers": [
+        {
+            "name": "ground",
+            "zIndex": 0,
+            "tiles": [
+                [    0,    0,    0,    0,   59,   59,   59,   59,   59,   59,   59,    0,    0,    0,    0 ],
+                [    0,    0,    0,   59,   59,    3,    2,    3,    2,    3,   59,   59,    0,    0,    0 ],
+                [    0,    0,   59,   59,    3,    2,    2,    2,    2,    2,    3,   59,   59,    0,    0 ],
+                [    0,    0,   59,    3,    2,    2,    2,    2,    2,    2,    2,    3,   59,    0,    0 ],
+                [    0,    0,   59,    3,    3,    2,    3,    2,    3,    2,    3,    3,   59,    0,    0 ],
+                [    0,    0,   59,    2,    2,    2,    3,    2,    3,    2,    2,    2,   59,    0,    0 ],
+                [    0,    0,   59,    3,    3,    3,    3,    2,    3,    3,    3,    3,   59,    0,    0 ],
+                [    0,    0,   59,    3,    2,    2,    2,    2,    2,    2,    2,    3,   59,    0,    0 ],
+                [    0,    0,   59,   59,    3,    2,    2,    2,    2,    2,    3,   59,   59,    0,    0 ],
+                [    0,    0,    0,   59,   59,    3,    2,    3,    2,    3,   59,   59,    0,    0,    0 ],
+                [    0,    0,    0,    0,   59,   59,   59,   59,   59,   59,   59,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ]
+            ]
+        },
+        {
+            "name": "fences",
+            "zIndex": 3,
+            "tiles": [
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null,   14, null,   14, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null,   14, null,   14, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+            ]
+        },
+        {
+            "name": "roof",
+            "zIndex": 5,
+            "tiles": [
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null,   10,    6,    6,    6,    6,    6,    6,    6,    9, null, null, null ],
+                [ null, null, null,    7,    4,    4,    4,    4,    4,    4,    4,    5, null, null, null ],
+                [ null, null, null,    7,    4,    4,    4,    4,    4,    4,    4,    5, null, null, null ],
+                [ null, null, null,    7,    4,    4,    4,    4,    4,    4,    4,    5, null, null, null ],
+                [ null, null, null,    7,    4,    4,    4,    4,    4,    4,    4,    5, null, null, null ],
+                [ null, null, null,    7,    4,    4,    4,    4,    4,    4,    4,    5, null, null, null ],
+                [ null, null, null,    7,    4,    4,    4,    4,    4,    4,    4,    5, null, null, null ],
+                [ null, null, null,    7,    4,    4,    4,    4,    4,    4,    4,    5, null, null, null ],
+                [ null, null, null,   11,    8,    8,    8,    8,    8,    8,    8,   12, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+            ]
+        }
+    ],
+    "entities": [
+        {
+            "id":     "guard",
+            "x":       8,
+            "y":       9,
+            "facing":  1
+        },
+        {
+            "id":     "guard",
+            "x":       5,
+            "y":       4,
+            "facing":  0
+        },
+        {
+            "id":     "guard",
+            "x":      11,
+            "y":       4,
+            "facing":  2
+        },
+        {
+            "id":     "scenery",
+            "x":       5,
+            "y":       5,
+            "sid":     8
+        },
+        {
+            "id":     "scenery",
+            "x":      11,
+            "y":       5,
+            "sid":     8
+        },
+        {
+            "id":     "scenery",
+            "x":       6,
+            "y":       7,
+            "sid":     8
+        },
+        {
+            "id":     "scenery",
+            "x":      10,
+            "y":       7,
+            "sid":     8
+        },
+        {
+            "id":     "scenery",
+            "x":       6,
+            "y":       9,
+            "sid":    54
+        },
+        {
+            "id":     "scenery",
+            "x":      10,
+            "y":       9,
+            "sid":    54
+        },
+        {
+            "id":     "tree",
+            "x":       3,
+            "y":      10
+        },
+        {
+            "id":     "tree",
+            "x":       2,
+            "y":       8
+        },
+        {
+            "id":     "tree",
+            "x":      12,
+            "y":      12
+        },
+        {
+            "id":     "tree",
+            "x":      14,
+            "y":       9
+        },
+        {
+            "id":     "tree",
+            "x":      14,
+            "y":       4
+        },
+        {
+            "id":     "tree",
+            "x":      12,
+            "y":       1
+        },
+        {
+            "id":     "tree",
+            "x":       2,
+            "y":       1
+        },
+        {
+            "id":     "tree",
+            "x":       3,
+            "y":       4
+        },
+        {
+            "id":     "campfire",
+            "x":       2,
+            "y":       3
+        },
+        {
+            "id":     "door",
+            "x":       6,
+            "y":       5
+        },
+        {
+            "id":     "door",
+            "x":      10,
+            "y":       5
+        },
+        {
+            "id":     "ladder",
+            "x":       5,
+            "y":       8,
+            "level":  "wkw/wkw24f2"
+        },
+        {
+            "id":     "ladder",
+            "x":      11,
+            "y":       8,
+            "level":  "wkw/wkw24f2"
+        }
+    ],
+    "nextLevel": [
+        null,
+        null,
+        "wkw/wkw21",
+        null
+    ]
+}

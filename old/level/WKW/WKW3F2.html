@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Dunescape</title>
+    </head>
+    <body bgcolor="#000000">
+        <p>
+            <DIV ID="Message">
+                <font color="#FFFFFF" size="2" face="Arial">
+                    <strong>Loading this screen... please wait.</strong>
+                </font>
+            </DIV>
+        </p>
+        <p>
+            <!--Decides movement-->
+            <script language="JavaScript" src="../movement.js"></script>
+        </p>
+        <p>
+            <!--
+            Script makes tiles, deals with movement and action.
+            Background tiles and player only.
+            -->
+            <script language="JavaScript">
+                const special = parent.frames[0];
+
+                function makeEnemy( SRC, tileX, tileY, HP, Def, Att, Exp, Behavior ) {
+                    document.write( "<IMG SRC='" + SRC + "' STYLE='position: absolute; left: " + ( tileX * 30 ) + "px; top: " + ( tileY * 30 ) + "px' HP='" + HP + "' attack='" + Att + "' defense='" + Def + "' type='" + Behavior + "' exp='" + Exp + "' lastX='" + ( tileX * 30 ) + "' lastY='" + ( tileY * 30 ) + "'>" );
+                }
+
+                //Preload Character Movements
+                var leftMoves     = [];
+                var rightMoves    = [];
+                var upMoves       = [];
+                var downMoves     = [];
+
+                leftMoves[0]      = new Image();
+                leftMoves[1]      = new Image();
+                leftMoves[2]      = new Image();
+
+                rightMoves[0]     = new Image();
+                rightMoves[1]     = new Image();
+                rightMoves[2]     = new Image();
+
+                upMoves[0]        = new Image();
+                upMoves[1]        = new Image();
+                upMoves[2]        = new Image();
+
+                downMoves[0]      = new Image();
+                downMoves[1]      = new Image();
+                downMoves[2]      = new Image();
+
+                leftMoves[0].src  = "../CharacterLeft"      + special.playertype + ".gif";
+                leftMoves[1].src  = "../CharacterLeftAni1"  + special.playertype + ".gif";
+                leftMoves[2].src  = "../CharacterLeftAni2"  + special.playertype + ".gif";
+
+                rightMoves[0].src = "../CharacterRight"     + special.playertype + ".gif";
+                rightMoves[1].src = "../CharacterRightAni1" + special.playertype + ".gif";
+                rightMoves[2].src = "../CharacterRightAni2" + special.playertype + ".gif";
+
+                upMoves[0].src    = "../CharacterBack"      + special.playertype + ".gif";
+                upMoves[1].src    = "../CharacterBackAni1"  + special.playertype + ".gif";
+                upMoves[2].src    = "../CharacterBackAni2"  + special.playertype + ".gif";
+
+                downMoves[0].src  = "../CharacterFront"     + special.playertype + ".gif";
+                downMoves[1].src  = "../CharacterFrontAni1" + special.playertype + ".gif";
+                downMoves[2].src  = "../CharacterFrontAni2" + special.playertype + ".gif";
+
+                var moving = 1;
+                window.onload = () => {
+                    moving = 0;
+                    newMessage( 'Playing Dunescape' );
+                };
+                var lastX = 9 * 30;
+                var lastY = 2 * 30;
+
+                var HP    = 0;
+                var HPmax = 0;
+                var GP    = 0;
+
+                Message.style.position  = "absolute";
+                Message.style.pixelLeft = 0;
+                Message.style.pixelTop  = document.body.clientHeight - 16;
+
+                //Creates tiles.
+                function makeTiles( SRC, tileX, tileY, idTag, type ) {
+                    document.write( "<IMG SRC='" + SRC + "' STYLE='position: absolute; left: " + ( tileX * 30 ) + "px; top: " + ( tileY * 30 ) + "px' name='" + idTag + "' type='" + type + "'>" );
+                }
+
+                //Create Items
+                function makeItems( itemType, tileX, tileY, worth ) {
+                    document.write( "<IMG SRC='../graphics/items/I" + itemType + ".gif' STYLE='position: absolute; left: " + ( tileX * 30 ) + "px; top: " + ( tileY * 30 ) + "px' type='I" + itemType + "'worth='" + worth + "'>" );
+                }
+
+                /*
+                o=not completed
+                .=completed
+                Okay heres a list of tile types:
+                .Surface:  Dirt, grass, desert, snow, and concrete path.
+                .Interior: Wood and stone.
+                oWall:     Stone wall, Iron gate and cliff.
+                oDoor:     Wooden Doors and Iron Gates.
+                .Water:    Water.
+                .Roof:     Structure Roof.
+                .Light:    Lights and shadows.
+                .Player:   Current Player and Shadow of current player.
+                oItem:     An item you can pick up.
+                oScenery:  Something that an item can be used on (IE Trees)
+                Enemy:    An enemy. Rat, Spider, Goblin, Skeleton, Ghost, White Knight, Black Knight, ect.
+                */
+
+                //For use with tiles with the light type.
+                function elevation( idTag, amount ) {
+                    document.images[idTag].style.filter = "alpha(opacity=" + amount + ")";
+                }
+
+                //Castle Wall
+                makeTiles( "../graphics/wall/stone.jpg",      8,  3, "", "Wall"    );
+                makeTiles( "../graphics/wall/stone.jpg",      9,  3, "", "Wall"    );
+                makeTiles( "../graphics/wall/stone.jpg",     10,  3, "", "Wall"    );
+                makeTiles( "../graphics/wall/stone.jpg",     11,  3, "", "Wall"    );
+                makeTiles( "../graphics/wall/stone.jpg",     12,  3, "", "Wall"    );
+
+                //Grass, Wall and Interior
+                makeTiles( "../graphics/wall/stone.jpg",      8,  4, "", "Wall"    );
+                makeTiles( "../graphics/interior/stone.jpg",  9,  4, "", "surface" );
+                makeTiles( "../graphics/interior/stone.jpg", 10,  4, "", "surface" );
+                makeTiles( "../graphics/interior/stone.jpg", 11,  4, "", "surface" );
+                makeTiles( "../graphics/wall/stone.jpg",     12,  4, "", "Wall"    );
+
+                //Grass, Wall and Interior
+
+                makeTiles( "../graphics/wall/stone.jpg",      8,  5, "", "Wall"    );
+                makeTiles( "../graphics/interior/stone.jpg", 10,  5, "", "surface" );
+                makeTiles( "../graphics/interior/stone.jpg", 11,  5, "", "surface" );
+                makeTiles( "../graphics/wall/stone.jpg",     12,  5, "", "Wall"    );
+
+                //Grass, Wall and Interior
+                makeTiles( "../graphics/wall/stone.jpg",      8,  6, "", "Wall"    );
+                makeTiles( "../graphics/interior/stone.jpg",  9,  6, "", "surface" );
+                makeTiles( "../graphics/interior/stone.jpg", 10,  6, "", "surface" );
+                makeTiles( "../graphics/interior/stone.jpg", 11,  6, "", "surface" );
+                makeTiles( "../graphics/wall/stone.jpg",     12,  6, "", "Wall"    );
+
+                //Grass, Wall and Interior
+                makeTiles( "../graphics/wall/stone.jpg",      8,  7, "", "Wall"    );
+                makeTiles( "../graphics/wall/stone.jpg",      9,  7, "", "Wall"    );
+                makeTiles( "../graphics/wall/stone.jpg",     10,  7, "", "Wall"    );
+                makeTiles( "../graphics/wall/stone.jpg",     11,  7, "", "Wall"    );
+                makeTiles( "../graphics/wall/stone.jpg",     12,  7, "", "Wall"    );
+
+                //Grass, Wall and Interior
+
+
+                //Grass, Wall and Interior
+
+                //Grass, Wall and Interior
+
+
+                //Grass, Wall and Interior
+
+                makeTiles( "../graphics/scenery/S007.gif",  9,  5, "", "surface" );
+                makeTiles( "../graphics/scenery/S007.gif", 11,  5, "", "surface" );
+
+                //Character
+                makeTiles( "../graphics/items/I000.gif", 1, 1, "arrow", "surface" );
+                makeTiles( "../CharShadow.gif",           special.lastX, special.lastY, "Shadow", "Play" );
+                makeTiles( downMoves[0].src,              special.lastX, special.lastY, "Player", "Play" );
+                makeTiles( special.equipGloves.rot[1].src,special.lastX, special.lastY, "gloves", "Play" );
+                makeTiles( special.equipVest  .rot[1].src,special.lastX, special.lastY, "vest",   "Play" );
+                makeTiles( special.equipLegs  .rot[1].src,special.lastX, special.lastY, "legs",   "Play" );
+                makeTiles( special.equipWeapon.rot[1].src,special.lastX, special.lastY, "weapon", "Play" );
+                makeTiles( special.equipShield.rot[1].src,special.lastX, special.lastY, "shield", "Play" );
+                makeTiles( special.equipCape  .rot[1].src,special.lastX, special.lastY, "cape",   "Play" );
+                makeTiles( special.equipHelmet.rot[1].src,special.lastX, special.lastY, "helmet", "Play" );
+
+                //Elevation Light and shadow effect
+                elevation( "Shadow", 20 );
+
+                function checkstuff() {
+                    roofs.style.visibility = "visible";
+
+                    //Reset character if on a wall or water tile
+                    for( i = 0; i <= document.images.length - 1; i++ ) {
+                        //Wall Tile
+                        if(
+                            document.images[i].type != undefined &&
+                            document.images[i].type == "Wall"
+                        ) {
+                            //Character on tile
+                            if(
+                                document.images['Player'].style.pixelLeft == document.images[i].style.pixelLeft &&
+                                document.images['Player'].style.pixelTop  == document.images[i].style.pixelTop
+                            ) {
+                                document.images['Player'].style.pixelLeft = lastX;
+                                document.images['Player'].style.pixelTop  = lastY;
+                            }
+                        }
+
+                        //Water title
+                        if(
+                            document.images[i].type != undefined &&
+                            document.images[i].type == "Water"
+                        ) {
+                            //Player on tile
+                            if(
+                                document.images['Player'].style.pixelLeft == document.images[i].style.pixelLeft &&
+                                document.images['Player'].style.pixelTop  == document.images[i].style.pixelTop
+                            ) {
+                                newMessage( "I got to the surface just in time.(-1 HP)" );
+                                special.setHP( -1 );
+                                document.images['Player'].style.pixelLeft = lastX;
+                                document.images['Player'].style.pixelTop  = lastY;
+                            }
+                        }
+
+                        //Item tile
+                        if(
+                            document.images[i].type              != undefined &&
+                            document.images[i].type.indexOf("I") != -1
+                        ) {
+                            //Player on tile
+                            if(
+                                document.images['Player'].style.pixelLeft == document.images[i].style.pixelLeft &&
+                                document.images['Player'].style.pixelTop  == document.images[i].style.pixelTop
+                            ) {
+                                newMessage( "I found an item." );
+                                getItem( document.images[i] );
+                            }
+                        }
+
+                        //Roof Tile
+                        if(
+                            document.images[i].type != undefined &&
+                            document.images[i].type == "roof"
+                        ) {
+                            //Player on tile
+                            if(
+                                document.images['Player'].style.pixelLeft == document.images[i].style.pixelLeft &&
+                                document.images['Player'].style.pixelTop  == document.images[i].style.pixelTop
+                            ) {
+                                roofs.style.visibility = "hidden";
+                            }
+                        }
+                    }
+
+                    //Next screen Up
+                    if( document.images['Player'].style.pixelTop == 30 ) {
+                        special.lastX = document.images['Player'].style.pixelLeft / 30;
+                        special.lastY = 12;
+
+                        nextScreen( "u" );
+                    }
+
+                    //Next screen to the Right
+                    if( document.images['Player'].style.pixelLeft == 450 ) {
+                        special.lastX = 1;
+                        special.lastY = document.images['Player'].style.pixelTop / 30;
+
+                        nextScreen( "r" );
+                    }
+
+                    //Next Screen Down
+                    if( document.images['Player'].style.pixelTop == 360 ) {
+                        special.lastX = document.images['Player'].style.pixelLeft / 30;
+                        special.lastY = 1
+
+                        nextScreen( "d" );
+                    }
+
+                    //Next Screen to the Left
+                    if( document.images['Player'].style.pixelLeft == 30 ) {
+                        special.lastX = 15;
+                        special.lastY = document.images['Player'].style.pixelTop / 30;
+
+                        nextScreen( "l" );
+                    }
+
+                    //Next Screen to the Left
+                    if(
+                        document.images['Player'].style.pixelLeft == 9 * 30 &&
+                        document.images['Player'].style.pixelTop  == 5 * 30
+                    ) {
+                        special.lastX = document.images['Player'].style.pixelLeft / 30;
+                        special.lastY = document.images['Player'].style.pixelTop  / 30;
+
+                        nextScreen( "dn" );
+                    }
+
+                    if(
+                        document.images['Player'].style.pixelLeft == 11 * 30 &&
+                        document.images['Player'].style.pixelTop  ==  5 * 30
+                    ) {
+                        special.lastX = document.images['Player'].style.pixelLeft / 30;
+                        special.lastY = document.images['Player'].style.pixelTop  / 30;
+
+                        nextScreen( "up" );
+                    }
+                }
+
+                //Go to next screen after meeting border.
+                function nextScreen( dir ) {
+                    moving = 1;
+                    setTimeout( () => { document.bgColor = "black";  }, 100 );
+                    setTimeout( () => { document.bgColor = "414141"; }, 200 );
+                    setTimeout( () => { document.bgColor = "5F5F5F"; }, 300 );
+                    setTimeout( () => { document.bgColor = "B4B4B4"; }, 400 );
+                    setTimeout( () => { document.bgColor = "white";  }, 500 );
+                    setTimeout( () => { document.bgColor = "B4B4B4"; }, 600 );
+                    setTimeout( () => { document.bgColor = "5F5F5F"; }, 700 );
+                    setTimeout( () => { document.bgColor = "414141"; }, 800 );
+
+                    if( dir == "d" ) {
+                        setTimeout( () => {
+                            document.bgColor = "black"; self.location = ".htm";
+                        }, 900 );
+                    }
+
+                    //NOTE: It doesn't really impact anything since you can't get to the map borders on this map, but this is a BUG.
+                    //      This is the second floor of the windmill, it shouldn't be taking you to ground-level WKW1 if you somehow got to the top edge.
+                    if( dir == "u" ) {
+                        setTimeout( () => {
+                            document.bgColor = "black";
+                            self.location    = "WKW1.htm";
+                        }, 900 );
+                    }
+
+                    if( dir == "l" ) {
+                        setTimeout( () => {
+                            document.bgColor = "black";
+                            self.location    = ".htm";
+                        }, 900 );
+                    }
+
+                    if( dir == "r" ) {
+                        setTimeout( () => {
+                            document.bgColor = "black";
+                            self.location    = ".htm";
+                        }, 900 );
+                    }
+
+                    if( dir == "up" ) {
+                        setTimeout( () => {
+                            document.bgColor = "black";
+                            self.location    = "WKW3F3.htm";
+                        }, 900 );
+                    }
+
+                    if( dir == "dn" ) {
+                        setTimeout( () => {
+                            document.bgColor = "black";
+                            self.location    = "WKW3.htm";
+                        }, 900 );
+                    }
+                }
+            </script>
+        </p>
+        <p>
+            <!--This script handles scenery: IE trees-->
+            <script language="JavaScript">
+                //Wheat
+
+                //Trees
+
+                //Interior Scenery
+                makeTiles( "../graphics/scenery/S038.gif", 10,  5, "", "S038" );
+
+                //Roof
+                document.write( "<DIV id='roofs'>" );
+                document.write( "</DIV>" );
+
+                roofs.style.visibility = "hidden";
+
+                for( i = 0; i <= document.images.length - 1; i++ ) {
+                    document.images[i].onmouseover = () => {
+                        newMessage( '' + this.style.pixelLeft / 30 + ', ' + this.style.pixelTop / 30 );
+                    };
+                }
+            </script>
+        </p>
+
+        <p>
+            <!--This script handles messaging-->
+            <script language="JavaScript">
+                //Messsaging System
+                function newMessage( text ) {
+                    Message.innerHTML = '<font color="#FFFFFF" size="2" face="Arial"><strong>' + text + '</strong></font>';
+                }
+            </script>
+        </p>
+        <p>
+            <!--This script handles Door Opening-->
+            <script language="JavaScript">
+                function opendoor() {
+                    if(
+                        document.images['Player'].style.pixelLeft == event.target.style.pixelLeft - 30 ||
+                        document.images['Player'].style.pixelLeft == event.target.style.pixelLeft + 30 ||
+                        document.images['Player'].style.pixelTop  == event.target.style.pixelTop  - 30 ||
+                        document.images['Player'].style.pixelTop  == event.target.style.pixelTop  + 30
+                    ) {
+                        if( event.target.src.indexOf( "WoodDoor.jpg" ) != -1 ) {
+                            event.target.src  = "../graphics/wall/WoodDoor.gif";
+                            event.target.type = "surface";
+                        } else {
+                            event.target.src  = "../graphics/wall/WoodDoor.jpg";
+                            event.target.type = "Wall";
+                        }
+                    } else {
+                        newMessage( "Not close enough" );
+                    }
+                }
+            </script>
+        </p>
+        <p>
+            <!--This script handles collecting items-->
+            <script language="JavaScript" src="../item.js"></script>
+        </p>
+        <p>
+            <!--This script handles talk from the player to the computer.-->
+            <script language="JavaScript">
+                function talkReaction( num ) {
+                    if( num ==  1 ) {}
+                    if( num ==  2 ) {}
+                    if( num ==  3 ) {}
+                    if( num ==  4 ) {}
+                    if( num ==  5 ) {}
+                    if( num ==  6 ) {}
+                    if( num ==  7 ) {}
+                    if( num ==  8 ) {}
+                    if( num ==  9 ) {}
+                    if( num == 10 ) {}
+                }
+            </script>
+        </p>
+        <p>
+            <!--This script handles combat.-->
+            <script language="JavaScript" src="../combat.js"></script>
+        </p>
+        <p>
+            <!--This script creates random items after an enemy dies.-->
+            <script language="JavaScript">
+                function randomItem() {
+                    var r = Math.floor( Math.random() * randomItem.arguments.length );
+                    theItem      = {};
+                    theItem.src  = "../graphics/items/" + randomItem.arguments[r] + ".gif";
+                    theItem.type = "" + randomItem.arguments[r];
+                    return theItem;
+                }
+            </script>
+        </p>
+        <p>
+            <!--This script handles scenery reactions.-->
+            <script language="JavaScript" src="../scenery.js"></script>
+        </p>
+    </body>
+</html>

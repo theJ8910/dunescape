@@ -1,0 +1,212 @@
+{
+    "id":   "wk2",
+    "name": "White Knight's Castle",
+    "layers": [
+        {
+            "name": "ground",
+            "zIndex": 0,
+            "tiles": [
+                [    0,    0,    0,    0,    3,    1,    1,    1,    1,    1,    1,    1,    1,    1,    1 ],
+                [    0,    0,    0,    0,    3,    1,    1,    1,    1,    1,    1,    1,    1,    1,    1 ],
+                [    0,    0,    0,    0,    3,    1,    1,    1,    1,    1,    1,    1,    1,    1,    1 ],
+                [    0,    0,    0,    0,    3,    1,    1,    1,    1,    1,    1,    1,    1,    1,    1 ],
+                [    0,    0,    0,    0,    3,    1,    1,    1,    1,    1,    1,    1,    1,    1,    1 ],
+                [    0,    0,    0,    0,    3,    1,    1,    1,    1,    1,    1,    1,    1,    1,    1 ],
+                [    0,    0,    0,    0,    3,    1,    1,    1,    1,    1,    1,    1,    1,    1,    1 ],
+                [    0,    0,    0,    0,    3,    1,    1,    1,    1,    1,    1,    1,    1,    1,    1 ],
+                [    0,    3,    3,    3,    3,    3,    3,    3,    1,    1,    1,    1,    1,    1,    1 ],
+                [    0,    3, null,    2,    2,    2,    2,    3,    1,    1,    1,    1,    1,    1,    1 ],
+                [    0,    3,    2,    2,    2,    2,    2,    1,    1,    1,    1,    1,    1,    1,    3 ],
+                [    0,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3 ]
+            ]
+        },
+        {
+            "name": "roof",
+            "zIndex": 5,
+            "tiles": [
+                [ null, null, null, null,    7,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4 ],
+                [ null, null, null, null,    7,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4 ],
+                [ null, null, null, null,    7,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4 ],
+                [ null, null, null, null,    7,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4 ],
+                [ null, null, null, null,    7,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4 ],
+                [ null, null, null, null,    7,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4 ],
+                [ null, null, null, null,    7,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4 ],
+                [ null, null, null, null,    7,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4 ],
+                [ null,   10,    6,    6,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4 ],
+                [ null,    7,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4 ],
+                [ null,    7,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4,    4 ],
+                [ null,   11,    8,    8,    8,    8,    8,    8,    8,    8,    8,    8,    8,    8,    8 ]
+            ]
+        }
+    ],
+    "entities": [
+        {
+            "id":     "scenery",
+            "x":        4,
+            "y":        1,
+            "sid":     27
+        },
+        {
+            "id":     "scenery",
+            "x":        4,
+            "y":        3,
+            "sid":     27
+        },
+        {
+            "id":     "scenery",
+            "x":        4,
+            "y":        5,
+            "sid":     27
+        },
+        {
+            "id":     "scenery",
+            "x":        4,
+            "y":        7,
+            "sid":     27
+        },
+        {
+            "id":     "ladder",
+            "x":       3,
+            "y":      10,
+            "level":  "wk2b1"
+        },
+        {
+            "id":     "range",
+            "x":       4,
+            "y":      10
+        },
+        {
+            "id":     "sink",
+            "x":       5,
+            "y":      10
+        },
+        {
+            "id":     "man",
+            "x":      9,
+            "y":      5,
+            "facing": 0
+        },
+        {
+            "id":     "man",
+            "x":      13,
+            "y":       7,
+            "facing":  3
+        },
+        {
+            "id":     "cook",
+            "name":   "cook",
+            "x":       9,
+            "y":       9
+        }
+    ],
+    "dialogues": [
+        {
+            "id": "cook",
+            "nodes": [
+                {
+                    "id": 1,
+                    "message": "Hey, are you new to the White Knight's Castle?",
+                    "responses": [
+                        {
+                            "message": "Yes",
+                            "nextID": 2
+                        },
+                        {
+                            "message": " No",
+                            "nextID": 3
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "message": "Well I'll let you use my private meat storage.",
+                    "responses": [
+                        {
+                            "message": "Whats the catch?",
+                            "nextID": 5
+                        },
+                        {
+                            "message": " Nevermind",
+                            "nextID": 4
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "message": "Well then an experienced adventurer like yourself gets hungry, right?",
+                    "responses": [
+                        {
+                            "message": "Whats the catch?",
+                            "nextID": 5
+                        },
+                        {
+                            "message": "I also get smart.",
+                            "nextID": 4
+                        }
+                    ]
+                },
+                {
+                    "id": 4,
+                    "message": "Fine then... I hate this tedious task."
+                },
+                {
+                    "id": 5,
+                    "message": "Well you have to hike up Blizzard Point...",
+                    "responses": [
+                        {
+                            "message": "Yeah...",
+                            "nextID": 6
+                        },
+                        {
+                            "message": "Wait-Blizzard Point? No.",
+                            "nextID": 4
+                        }
+                    ]
+                },
+                {
+                    "id": 6,
+                    "message": "And at the top... there are some very large Icicles.",
+                    "responses": [
+                        {
+                            "message": "Get to the point!",
+                            "nextID": 7
+                        },
+                        {
+                            "message": "The top? Uh, no way.",
+                            "nextID": 4
+                        }
+                    ]
+                },
+                {
+                    "id": 7,
+                    "message": "Well my meat store is running out of ice. Will you get some?",
+                    "responses": [
+                        {
+                            "message": "Sure.",
+                            "nextID": 8
+                        },
+                        {
+                            "message": "Thats too dangerous for ice.",
+                            "nextID": 4
+                        }
+                    ]
+                },
+                {
+                    "id": 8,
+                    "message": "Excellent! Complete this task, and your award awaits!"
+                },
+                {
+                    "id": 9,
+                    "message": "Hey get away from there!"
+                }
+            ]
+        }
+    ],
+    "script": "wk2",
+    "nextLevel": [
+        "wk3",
+        "dunescape",
+        "wkm5",
+        "wkm1"
+    ]
+}

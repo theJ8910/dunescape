@@ -1,0 +1,236 @@
+{
+    "id":   "wkdun01",
+    "name": "Hidden Dungeon",
+    "layers": [
+        {
+            "name": "ground",
+            "zIndex": 0,
+            "tiles": [
+                [    3,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3 ],
+                [    3,    2,    2,    2,    2,    2,    2,    2,    3, null,    3,    2,    2,    2,    3 ],
+                [    3,    2,    2,    2,    2,    2,    2,    2,    3,    2,    3,    2,    2,    2,    3 ],
+                [    3,    2,    2,    2,    2,    2,    2,    2,    3,    2,    3,    2,    2,    2,    3 ],
+                [    3,    2,    2,    2,    3,    2,    2,    2,    3,    2,    3,    2,    2,    2,    3 ],
+                [    3,    2,    2,    2,    2,    2,    3,    2,    3,    2,    3,    2,    2,    2,    3 ],
+                [    3,    2,    2,    2,    2,    2,    3,    2,    3,    2,    3,    2,    2,    2,    3 ],
+                [    3,    2,    3,    3,    3,    3,    3,    3,    3,    2,    3,    3,    2,    3,    3 ],
+                [    3,    2,    2,    2,   44,    2,    2,    3,    2,    2,    2,    3,    2,    2,    3 ],
+                [    3,    2,    2,    2,   44,    2,    2,    2,    2,    2,    2,    2,    2,    2,    3 ],
+                [    3,    2,    2,    2,   44,    2,    2,    3,    2,    1,    2,    3,    2,    2,    3 ],
+                [    3,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3 ]
+            ]
+        },
+        {
+            "name": "fences",
+            "zIndex": 3,
+            "tiles": [
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null,   14, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null,   17, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+            ]
+        },
+        {
+            "name": "overlay",
+            "zIndex": 4,
+            "tiles": [
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null,   60, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null,   61, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+            ]
+        },
+        {
+            "name": "light",
+            "zIndex": 5,
+            "tiles": [
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null,   34, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+            ],
+            "opacities": [
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, 0.40, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+            ]
+        }
+    ],
+    "entities": [
+        {
+            "id":   "elite-goblin-warrior",
+            "x":     8,
+            "y":     2,
+            "name": "G1"
+        },
+        {
+            "id":   "elite-goblin-warrior",
+            "x":     3,
+            "y":     4,
+            "name": "G2"
+        },
+        {
+            "id":   "elite-goblin-warrior",
+            "x":     6,
+            "y":     7,
+            "name": "G3"
+        },
+        {
+            "id":   "elite-goblin-warrior",
+            "x":     5,
+            "y":     2,
+            "name": "G4"
+        },
+        {
+            "id":   "elite-goblin-warrior",
+            "x":     8,
+            "y":     5,
+            "name": "G5"
+        },
+        {
+            "id":   "elite-goblin-warrior",
+            "x":     2,
+            "y":     7,
+            "name": "G6"
+        },
+        {
+            "id":   "goblin",
+            "x":     13,
+            "y":      9,
+            "name": "gob"
+        },
+        {
+            "id":   "skeleton",
+            "x":    13,
+            "y":     2,
+            "name": "skel"
+        },
+        {
+            "id":   "rat",
+            "x":     2,
+            "y":    10,
+            "name": "waterrat"
+        },
+        {
+            "id":    "portal",
+            "x":     10,
+            "y":      2,
+            "level": "wkw/wkdun02"
+        },
+        {
+            "id":    "portal",
+            "x":     10,
+            "y":     10,
+            "level": "wkw/wkw1"
+        },
+        {
+            "id":   "dungeon-door",
+            "x":    10,
+            "y":     8,
+            "name": "lockDoor"
+        },
+        {
+            "id":     "door",
+            "x":      13,
+            "y":       8,
+            "locked": true,
+            "name":   "goblDoor"
+        },
+        {
+            "id":   "door",
+            "x":     2,
+            "y":     8,
+            "name": "watrDoor"
+        },
+        {
+            "id":     "item",
+            "x":       9,
+            "y":       9,
+            "item":   31,
+            "amount":  5
+        },
+        {
+            "id":     "item",
+            "x":        8,
+            "y":        7,
+            "item":   236,
+            "amount":   1
+        },
+        {
+            "id":     "scenery",
+            "x":       11,
+            "y":        8,
+            "sid":      8
+        },
+        {
+            "id":     "scenery",
+            "x":        9,
+            "y":        8,
+            "sid":      8
+        },
+        {
+            "id":     "scenery",
+            "x":       10,
+            "y":        1,
+            "sid":      8
+        },
+        {
+            "id":     "scenery",
+            "name":   "slingerchest",
+            "x":       10,
+            "y":        2,
+            "sid":     55
+        },
+        {
+            "id":     "dark-glow",
+            "x":        9,
+            "y":        1
+        },
+        {
+            "id":     "mist",
+            "x":        1,
+            "y":        1,
+            "name":   "mist"
+        }
+    ],
+    "script": "wkw/wkdun01",
+    "nextLevel": [
+        null,
+        null,
+        null,
+        null
+    ]
+}

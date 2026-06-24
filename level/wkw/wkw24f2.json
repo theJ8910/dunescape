@@ -1,0 +1,325 @@
+{
+    "id":   "wkw24f2",
+    "name": "Archer's Outlook",
+    "layers": [
+        {
+            "name": "ground",
+            "zIndex": 0,
+            "tiles": [
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null,    3,    3,    3,    3,    3, null, null, null, null, null ],
+                [ null, null, null, null,    3,    3,    1,    1,    1,    3,    3, null, null, null, null ],
+                [ null, null, null,    3,    1,    3,    1,    1,    1,    3,    1,    3, null, null, null ],
+                [ null, null, null,    3,    1,    3,    3,    1,    3,    3,    1,    3, null, null, null ],
+                [ null, null, null,    3,    1,    1,    1,    1,    1,    1,    1,    3, null, null, null ],
+                [ null, null, null,    3,    1,    3,    3,    1,    3,    3,    1,    3, null, null, null ],
+                [ null, null, null,    3, null,    3,    1,    1,    1,    3, null,    3, null, null, null ],
+                [ null, null, null, null,    3,    3,    1,    1,    1,    3,    3, null, null, null, null ],
+                [ null, null, null, null, null,    3,    3,    3,    3,    3, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+            ]
+        }
+    ],
+    "entities": [
+        {
+            "id":     "quartermaster",
+            "name":   "quartermaster",
+            "x":       8,
+            "y":       3
+        },
+        {
+            "id":     "scenery",
+            "x":       7,
+            "y":       8,
+            "sid":    54,
+            "zIndex":  0
+        },
+        {
+            "id":     "scenery",
+            "x":       9,
+            "y":       9,
+            "sid":    54,
+            "zIndex":  0
+        },
+        {
+            "id":     "scenery",
+            "x":       7,
+            "y":       2,
+            "sid":     8
+        },
+        {
+            "id":     "scenery",
+            "x":       9,
+            "y":       2,
+            "sid":     8
+        },
+        {
+            "id":      "scenery",
+            "x":        7,
+            "y":        3,
+            "sid":     10,
+            "variant":  0
+        },
+        {
+            "id":      "scenery",
+            "x":        7,
+            "y":        4,
+            "sid":     10,
+            "variant":  3
+        },
+        {
+            "id":      "scenery",
+            "x":        9,
+            "y":        3,
+            "sid":     10,
+            "variant":  1
+        },
+        {
+            "id":      "scenery",
+            "x":        9,
+            "y":        4,
+            "sid":     10,
+            "variant":  2
+        },
+        {
+            "id":     "item",
+            "x":        7,
+            "y":        8,
+            "item":   185,
+            "amount":   1
+        },
+        {
+            "id":     "item",
+            "x":        9,
+            "y":        9,
+            "item":   170,
+            "amount":   1
+        },
+        {
+            "id":     "door",
+            "x":       8,
+            "y":       5
+        },
+        {
+            "id":     "door",
+            "name":   "armorydoor",
+            "x":       8,
+            "y":       7,
+            "locked": true
+        },
+        {
+            "id":     "ladder",
+            "x":       5,
+            "y":       8,
+            "level":  "wkw/wkw24"
+        },
+        {
+            "id":     "ladder",
+            "x":      11,
+            "y":       8,
+            "level":  "wkw/wkw24"
+        },
+        {
+            "id":     "ladder",
+            "x":       5,
+            "y":       4,
+            "level":  "wkw/wkw24f3"
+        },
+        {
+            "id":     "ladder",
+            "x":      11,
+            "y":       4,
+            "level":  "wkw/wkw24f3"
+        }
+    ],
+    "shops": [
+        {
+            "id":   "quartermaster",
+            "name": "Provisions",
+            "categories": [],
+            "items": [
+                {
+                    "itemStack": {
+                        "item":    11,
+                        "amount":   1
+                    }
+                },
+                {
+                    "itemStack": {
+                        "item":    22,
+                        "amount":   1
+                    }
+                },
+                {
+                    "itemStack": {
+                        "item":   30,
+                        "amount":  1
+                    }
+                },
+                {
+                    "itemStack": {
+                        "item":   31,
+                        "amount": 20
+                    },
+                    "cost": 40
+                },
+                {
+                    "itemStack": {
+                        "item":   151,
+                        "amount":   1
+                    },
+                    "cost": 80
+                },
+                {
+                    "itemStack": {
+                        "item":   175,
+                        "amount":  1
+                    }
+                },
+                {
+                    "itemStack": {
+                        "item":   230,
+                        "amount":   1
+                    }
+                },
+                {
+                    "itemStack": {
+                        "item":   192,
+                        "amount":   1
+                    }
+                }
+            ]
+        }
+    ],
+    "dialogues": [
+        {
+            "id": "quartermaster",
+            "nodes": [
+                {
+                    "id": 1,
+                    "message": "Haven't seen you around here. New recruit?",
+                    "responses": [
+                        {
+                            "message": "Uh, yes sir!",
+                            "nextID": 2
+                        },
+                        {
+                            "message": "You must have me confused with someone else.",
+                            "nextID": 3
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "message": "At ease, soldier. Here to requisition supplies, I take it?",
+                    "responses": [
+                        {
+                            "message": "That's right!",
+                            "nextID": 4
+                        },
+                        {
+                            "message": "Not now. I'll be back.",
+                            "nextID": 5
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "message": "Is that so? You know this area is off-limits, right?",
+                    "responses": [
+                        {
+                            "message": "Sorry, won't let it happen again.",
+                            "nextID": 6
+                        },
+                        {
+                            "message": "Don't tell me what to do.",
+                            "nextID": 7
+                        }
+                    ]
+                },
+                {
+                    "id": 4,
+                    "message": "This is what I can spare for now. Unfortunately, we're short-handed due to the conflict with the black knights.",
+                    "action": "quartermaster"
+                },
+                {
+                    "id": 5,
+                    "message": "See you then."
+                },
+                {
+                    "id": 6,
+                    "message": "Don't worry about it, son. Happens to the best of us. Be off now, best not to linger."
+                },
+                {
+                    "id": 7,
+                    "message": "I make the rules here, not you, punk. Guards!",
+                    "action": "guards"
+                },
+                {
+                    "id": 8,
+                    "message": "Put that gear to good use, soldier.",
+                    "responses": [
+                        {
+                            "message": "Thanks. I'll be back if need more supplies.",
+                            "nextID": 5
+                        },
+                        {
+                            "message": "What's this conflict about, anyway?",
+                            "nextID": 9
+                        }
+                    ]
+                },
+                {
+                    "id": 9,
+                    "message": "The black knights are after some ancient cursed blade of immense power.",
+                    "responses": [
+                        {
+                            "message": "...",
+                            "nextID": 10
+                        }
+                    ]
+                },
+                {
+                    "id": 10,
+                    "message": "The blade has been lost for generations, but it's rumored to be sealed away somewhere within our territory.",
+                    "responses": [
+                        {
+                            "message": "...",
+                            "nextID": 11
+                        }
+                    ]
+                },
+                {
+                    "id": 11,
+                    "message": "I don't know what their plans for it are, but knowing those bastards, it can't be anything good.",
+                    "responses": [
+                        {
+                            "message": "I agree! We must stop them at all costs.",
+                            "nextID": 12
+                        },
+                        {
+                            "message": "What a bunch of nonsense.",
+                            "nextID": 13
+                        }
+                    ]
+                },
+                {
+                    "id": 12,
+                    "message": "Well said, soldier. Dismissed!"
+                },
+                {
+                    "id": 13,
+                    "message": "Word of advice, recruit, keep that kind of talk to yourself. Especially in front of the knights. Dismissed!"
+                }
+            ]
+        }
+    ],
+    "script": "wkw/wkw24f2",
+    "nextLevel": [
+        null,
+        null,
+        null,
+        null
+    ]
+}

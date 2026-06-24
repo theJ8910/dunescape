@@ -1,0 +1,111 @@
+{
+    "id":   "wk3f2",
+    "name": "White Knight's Castle",
+    "layers": [
+        {
+            "name": "ground",
+            "zIndex": 0,
+            "tiles": [
+                [ null, null, null, null, null,    3,    3,    3,    3,    3,    1,    3,    3,    3,    3 ],
+                [ null, null, null, null, null,    3,    1,    1,    3,    3,    1,    3,    1,    1,    3 ],
+                [ null, null, null, null, null,    3,    1,    1,    1,    1,    1,    1,    1,    1,    3 ],
+                [ null, null, null, null, null,    3,    1,    1,    3,    1,    1,    1,    1,    1,    3 ],
+                [ null, null, null, null, null,    3,    1,    1,    3,    1,    1,    1,    1,    1,    3 ],
+                [ null, null, null, null, null,    3,    1,    1,    3,    1,    1,    1,    1,    1,    3 ],
+                [ null, null, null, null, null,    3,    1,    1,    3,    1,    1,    1,    1,    1,    3 ],
+                [ null, null, null, null, null,    3,    1,    1,    3,    1,    1,    1,    1,    1,    3 ],
+                [ null, null, null, null, null,    3,    1,    1,    3,    1,    3,    3,    3,    3,    3 ],
+                [ null, null, null, null, null,    3,    1,    3,    3,    2,    3,    2, null,    2,    3 ],
+                [ null, null, null, null, null,    3,    1,    1,    3,    2,    2,    2,    2,    2,    3 ],
+                [ null, null, null, null, null,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3 ]
+            ]
+        }
+    ],
+    "entities": [
+        {
+            "id":     "ladder",
+            "x":      13,
+            "y":      10,
+            "zIndex":  0,
+            "level":  "wk3"
+        },
+        {
+            "id":     "guide",
+            "name":   "guide",
+            "x":      11,
+            "y":      11,
+            "zIndex":  0
+        },
+        {
+            "id":         "tutorial-rat",
+            "x":           9,
+            "y":           3,
+            "aggressive": true
+        },
+        {
+            "id":         "tutorial-door",
+            "x":          10,
+            "y":          10
+        },
+        {
+            "id":         "tutorial-door",
+            "x":          11,
+            "y":           2,
+            "hoverTips":  false
+        },
+        {
+            "id":     "item",
+            "x":      14,
+            "y":       4,
+            "item":   32,
+            "amount":  1
+        },
+        {
+            "id":     "item",
+            "x":      14,
+            "y":       5,
+            "item":   32,
+            "amount":  1
+        },
+        {
+            "id":     "item",
+            "x":      14,
+            "y":       6,
+            "item":   32,
+            "amount":  1
+        },
+        {
+            "id":     "item",
+            "x":      14,
+            "y":       7,
+            "item":   32,
+            "amount":  1
+        }
+    ],
+    "dialogues": [
+        {
+            "id": "guide",
+            "nodes": [
+                {
+                    "id": 1,
+                    "message": "Huh? Where did you go? I thought you were killed!"
+                },
+                {
+                    "id": 2,
+                    "message": "Ill be in another room. Kill that rat by standing next to him and pressing [Space]"
+                },
+                {
+                    "id": 3,
+                    "message": " Well Done. (Guide looks around) Here, take this."
+                }
+            ]
+        }
+    ],
+    "script": "wk3f2",
+    "nextLevel": [
+        "wkm6",
+        "wk1f2",
+        "wk2",
+        "wkm2"
+    ]
+}

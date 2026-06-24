@@ -1,0 +1,134 @@
+{
+    "id":   "wkw7",
+    "name": "White Knight Kingdom",
+    "layers": [
+        {
+            "name": "ground",
+            "zIndex": 0,
+            "tiles": [
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ]
+            ]
+        },
+        {
+            "name": "road",
+            "zIndex": 0,
+            "tiles": [
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   20, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,   21,   19,   19,   23, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null,   20, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null,   20, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null,   20, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null,   20, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null,   20, null, null, null, null, null, null, null, null, null, null ]
+            ]
+        },
+        {
+            "name": "fences",
+            "zIndex": 3,
+            "tiles": [
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null,   17 ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null,   17 ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null,   17 ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null,   17 ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null,   17 ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null,   17 ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null,   17 ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null,   17 ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null,   17 ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null,   17 ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null,   17 ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null,   17 ]
+            ]
+        }
+    ],
+    "entities": [
+        {
+            "id":     "goblin",
+            "x":       5,
+            "y":      10,
+            "zIndex":  0
+        },
+        {
+            "id":     "goblin",
+            "x":      14,
+            "y":       3,
+            "zIndex":  0
+        },
+        {
+            "id":     "goblin",
+            "x":       9,
+            "y":       6,
+            "zIndex":  0
+        },
+        {
+            "id":     "goblin",
+            "x":       4,
+            "y":       4,
+            "zIndex":  0
+        },
+        {
+            "id":     "goblin",
+            "x":       12,
+            "y":       11,
+            "zIndex":   0
+        },
+        {
+            "id":     "goblin",
+            "x":       9,
+            "y":      10,
+            "zIndex":  0
+        },
+        {
+            "id":     "spider",
+            "x":       8,
+            "y":       8,
+            "zIndex":  0
+        },
+        {
+            "id":     "spider",
+            "x":       14,
+            "y":        9,
+            "zIndex":   0
+        },
+        {
+            "id":     "spider",
+            "x":       11,
+            "y":        9,
+            "zIndex":   0
+        },
+        {
+            "id":     "spider",
+            "x":       2,
+            "y":       7,
+            "zIndex":  0
+        },
+        {
+            "id":      "sign",
+            "x":        3,
+            "y":        8,
+            "message": "Lake Huzzleplasm south-east of here."
+        }
+    ],
+    "nextLevel": [
+        null,
+        "wkw/wkw6",
+        "wkw/wkw10",
+        "wkw/wkw8"
+    ]
+}

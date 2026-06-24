@@ -1,0 +1,105 @@
+{
+    "id":   "wkw8",
+    "name": "White Knight Kingdom",
+    "layers": [
+        {
+            "name": "ground",
+            "zIndex": 0,
+            "tiles": [
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,    0 ]
+            ]
+        },
+        {
+            "name": "road",
+            "zIndex": 0,
+            "tiles": [
+                [ null, null, null, null,   20, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null,   20, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null,   20, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null,   20, null, null, null,   24,   19,   19,   19,   19,   19,   19 ],
+                [ null, null, null, null,   20, null, null, null,   20, null, null, null, null, null, null ],
+                [ null, null, null, null,   20, null, null, null,   20, null, null, null, null, null, null ],
+                [   19,   19,   19,   19,   29,   19,   19,   19,   22, null, null, null, null, null, null ],
+                [ null, null, null, null,   20, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null,   20, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null,   20, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null,   20, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null,   20, null, null, null, null, null, null, null, null, null, null ]
+            ]
+        },
+        {
+            "name": "fences",
+            "zIndex": 3,
+            "tiles": [
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null,   13 ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+            ]
+        }
+    ],
+    "entities": [
+        {
+            "id":  "goblin-warrior",
+            "x":    7,
+            "y":    7
+        },
+        {
+            "id":  "goblin-warrior",
+            "x":    6,
+            "y":    6
+        },
+        {
+            "id":  "goblin-warrior",
+            "x":    5,
+            "y":    5
+        },
+        {
+            "id":  "goblin-warrior",
+            "x":   10,
+            "y":    3
+        },
+        {
+            "id":  "goblin-warrior",
+            "x":   11,
+            "y":    4
+        },
+        {
+            "id":  "goblin-warrior",
+            "x":   12,
+            "y":    5
+        },
+        {
+            "id":      "sign",
+            "x":        4,
+            "y":        5,
+            "zIndex":  -1,
+            "message": "Soremta south of here. Food, Clothes, and Armor shops are below. "
+        }
+    ],
+    "nextLevel": [
+        "wkw/wkw11",
+        "wkw/wkw7",
+        "wkw/wkw9",
+        null
+    ]
+}

@@ -1,0 +1,15 @@
+body {
+    background-color: #FFFFFF;
+    font-family:      "Arial", sans-serif;
+    font-size:        13px;
+}
+th {
+    background-color: #000080;
+}
+th > span {
+    color:            #FFFFFF;
+    font-weight:      bold;
+}
+td, th {
+    text-align:       center;
+}

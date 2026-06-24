@@ -1,0 +1,528 @@
+{
+    "id":   "wkw2",
+    "name": "White Knight Kingdom",
+    "layers": [
+        {
+            "name": "ground",
+            "zIndex": 0,
+            "tiles": [
+                [   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44 ],
+                [   48,   48,   48,   48,   48,   48,   48,   48,   48,   48,   48,   48,   48,   48,   48 ],
+                [   59,   59,   59,   59,   59,   59,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [   59,   59,   59,   59,   59,   59,    3,    3,    3,    3,    3,    0,    0,    0,    0 ],
+                [   59,   59,   59,   59,   59,   59,    3,    1,    1,    1,    3,    0,    0,    0,    0 ],
+                [   59,   59,   59,   59,   59,   59,    3,    1,    1,    1,    3,    0,    0,    0,    0 ],
+                [   59,   59,   59,   59,   59,   59,    3,    3,    1,    3,    3,    0,    0,    0,    0 ],
+                [   59,   59,   59,   59,   59,   59,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [   59,   59,   59,   59,   59,   59,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [   59,   59,   59,   59,   59,   59,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [   59,   59,   59,   59,   59,   59,    0,    0,    0,    0,    0,    0,    0,    0,    0 ],
+                [   59,   59,   59,   59,   59,   59,    0,    0,    0,    0,    0,    0,    0,    0,    0 ]
+            ]
+        },
+        {
+            "name": "road",
+            "zIndex": 0,
+            "tiles": [
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null,   21,   19,   19,   19,   19,   19,   19 ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+            ]
+        },
+        {
+            "name": "fences",
+            "zIndex": 3,
+            "tiles": [
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null,   17, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null,   17, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null,   17, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null,   17, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null,   17, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null,   17, null, null, null, null, null, null, null, null ]
+            ]
+        },
+        {
+            "name": "roof",
+            "zIndex": 5,
+            "tiles": [
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null,   10,    6,    6,    6,    9, null, null, null, null ],
+                [ null, null, null, null, null, null,    7,    4,    4,    4,    5, null, null, null, null ],
+                [ null, null, null, null, null, null,    7,    4,    4,    4,    5, null, null, null, null ],
+                [ null, null, null, null, null, null,   11,    8,    8,    8,   12, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+            ]
+        }
+    ],
+    "entities": [
+        {
+            "id": "goblin",
+            "x":   9,
+            "y":   9
+        },
+        {
+            "id": "goblin",
+            "x":   2,
+            "y":   3
+        },
+        {
+            "id": "farmer2",
+            "x":   5,
+            "y":   9
+        },
+        {
+            "id":   "general-store-shopkeeper",
+            "name": "general-store-shopkeeper",
+            "x":    8,
+            "y":    5
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   1,
+            "y":   3
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   2,
+            "y":   3
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   3,
+            "y":   3
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   4,
+            "y":   3
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   5,
+            "y":   3
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   6,
+            "y":   3
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   1,
+            "y":   4
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   2,
+            "y":   4
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   3,
+            "y":   4
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   4,
+            "y":   4
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   5,
+            "y":   4
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   6,
+            "y":   4
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   1,
+            "y":   5
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   2,
+            "y":   5
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   3,
+            "y":   5
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   4,
+            "y":   5
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   5,
+            "y":   5
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   6,
+            "y":   5
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   1,
+            "y":   6
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   2,
+            "y":   6
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   3,
+            "y":   6
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   4,
+            "y":   6
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   5,
+            "y":   6
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   6,
+            "y":   6
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   1,
+            "y":   7
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   2,
+            "y":   7
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   3,
+            "y":   7
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   4,
+            "y":   7
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   5,
+            "y":   7
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   6,
+            "y":   7
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   1,
+            "y":   8
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   2,
+            "y":   8
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   3,
+            "y":   8
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   4,
+            "y":   8
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   5,
+            "y":   8
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   6,
+            "y":   8
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   1,
+            "y":   9
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   2,
+            "y":   9
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   3,
+            "y":   9
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   4,
+            "y":   9
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   6,
+            "y":   9
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   1,
+            "y":  10
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   2,
+            "y":  10
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   3,
+            "y":  10
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   4,
+            "y":  10
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   5,
+            "y":  10
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   6,
+            "y":  10
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   1,
+            "y":  11
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   2,
+            "y":  11
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   3,
+            "y":  11
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   4,
+            "y":  11
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   5,
+            "y":  11
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   6,
+            "y":  11
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   1,
+            "y":  12
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   2,
+            "y":  12
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   3,
+            "y":  12
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   4,
+            "y":  12
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   5,
+            "y":  12
+        },
+        {
+            "id": "bugged-wheat",
+            "x":   6,
+            "y":  12
+        },
+        {
+            "id": "door",
+            "x":   9,
+            "y":   7
+        },
+        {
+            "id":  "scenery",
+            "x":    8,
+            "y":    5,
+            "sid": 21
+        },
+        {
+            "id":  "scenery",
+            "x":    9,
+            "y":    5,
+            "sid": 21
+        },
+        {
+            "id":  "scenery",
+            "x":   10,
+            "y":    5,
+            "sid": 21
+        }
+    ],
+    "shops": [
+        {
+            "id":   "general",
+            "name": "General Store",
+            "categories": [
+                "general"
+            ],
+            "items": [
+                {
+                    "itemStack": {
+                        "item":   55,
+                        "amount":  1
+                    },
+                    "cost": 3
+                },
+                {
+                    "itemStack": {
+                        "item":   54,
+                        "amount":  1
+                    },
+                    "cost": 3
+                },
+                {
+                    "itemStack": {
+                        "item":   159,
+                        "amount":   1
+                    },
+                    "cost": 4
+                },
+                {
+                    "itemStack": {
+                        "item":   63,
+                        "amount":  1
+                    },
+                    "cost": 1
+                },
+                {
+                    "itemStack": {
+                        "item":   64,
+                        "amount":  1
+                    },
+                    "cost": 3
+                },
+                {
+                    "itemStack": {
+                        "item":   155,
+                        "amount":   1
+                    },
+                    "cost": 2
+                },
+                {
+                    "itemStack": {
+                        "item":   158,
+                        "amount":   1
+                    },
+                    "cost": 2
+                }
+            ]
+        }
+    ],
+    "roofRegions": [
+        {
+            "minX":  9,
+            "minY":  8,
+            "maxX": 10,
+            "maxY":  9
+        }
+    ],
+    "dialogues": [
+        {
+            "id": "general-store-shopkeeper",
+            "nodes": [
+                {
+                    "id": 1,
+                    "message": "Do you wanna buy something?",
+                    "responses": [
+                        {
+                            "message": "Sure I have money to spend",
+                            "nextID": 2
+                        },
+                        {
+                            "message": "No",
+                            "nextID": 3
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "message": "Heh, really? OK take a look at this",
+                    "action": "general"
+                },
+                {
+                    "id": 3,
+                    "message": "Oh OK I see. Please come again!"
+                },
+                {
+                    "id": 4,
+                    "message": "OK see you later!"
+                }
+            ]
+        }
+    ],
+    "script": "wkw/wkw2",
+    "nextLevel": [
+        "wkw/wkw1",
+        "wkm2",
+        null,
+        "wkw/wkw4"
+    ]
+}

@@ -1,0 +1,49 @@
+{
+    "id":   "wkw16",
+    "name": "Lake Huzzleplasm",
+    "layers": [
+        {
+            "name": "ground",
+            "zIndex": 0,
+            "tiles": [
+                [   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   45 ],
+                [   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   45 ],
+                [   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   45 ],
+                [   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   45 ],
+                [   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   45 ],
+                [   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   45 ],
+                [   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   45 ],
+                [   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   45 ],
+                [   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   45 ],
+                [   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   45 ],
+                [   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   44,   45 ],
+                [   48,   48,   48,   48,   48,   48,   48,   48,   48,   51,   44,   52,   48,   48,   56 ]
+            ]
+        },
+        {
+            "name": "road",
+            "zIndex": 0,
+            "tiles": [
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null,   31, null, null, null, null ]
+            ]
+        }
+    ],
+    "entities": [],
+    "nextLevel": [
+        null,
+        "wkw/wkw17",
+        "wkw/wkw15",
+        "wkw/wkw12"
+    ]
+}

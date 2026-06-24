@@ -1,0 +1,73 @@
+{
+    "id":   "wk2b1",
+    "name": "White Knight's Castle",
+    "layers": [
+        {
+            "name": "ground",
+            "zIndex": 0,
+            "tiles": [
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3, null, null, null ],
+                [ null,    3,    2,    2,    2,    2,    2,   43,   43,   43,   43,    3, null, null, null ],
+                [ null,    3,    2,    2,    2,    2,    2,    3,   43,   43,   43,    3, null, null, null ],
+                [ null,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3,    3, null, null, null ]
+            ]
+        }
+    ],
+    "entities": [
+        {
+            "id":     "ladder",
+            "x":       3,
+            "y":      10,
+            "level":  "wk2"
+        },
+        {
+            "id":      "item",
+            "x":        9,
+            "y":       11,
+            "item":   201,
+            "amount":   1
+        },
+        {
+            "id":      "item",
+            "x":       10,
+            "y":       10,
+            "item":   201,
+            "amount":   1
+        },
+        {
+            "id":      "item",
+            "x":       11,
+            "y":       11,
+            "item":   201,
+            "amount":   1
+        },
+        {
+            "id":     "item",
+            "x":       4,
+            "y":      10,
+            "item":   54,
+            "amount":  1
+        },
+        {
+            "id":     "item",
+            "x":       5,
+            "y":      10,
+            "item":   55,
+            "amount":  1
+        }
+    ],
+    "nextLevel": [
+        "wk3",
+        "dunescape",
+        "wkm5",
+        "wkm1"
+    ]
+}

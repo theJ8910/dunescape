@@ -1,0 +1,53 @@
+{
+    "id":   "wkw3f2",
+    "name": "White Knight Kingdom - Windmill",
+    "layers": [
+        {
+            "name": "ground",
+            "zIndex": 0,
+            "tiles": [
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null,    3,    3,    3,    3,    3, null, null, null ],
+                [ null, null, null, null, null, null, null,    3,    2,    2,    2,    3, null, null, null ],
+                [ null, null, null, null, null, null, null,    3, null,    2,    2,    3, null, null, null ],
+                [ null, null, null, null, null, null, null,    3,    2,    2,    2,    3, null, null, null ],
+                [ null, null, null, null, null, null, null,    3,    3,    3,    3,    3, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ],
+                [ null, null, null, null, null, null, null, null, null, null, null, null, null, null, null ]
+            ]
+        }
+    ],
+    "entities": [
+        {
+            "id":  "scenery",
+            "x":   10,
+            "y":    5,
+            "sid": 38
+        },
+        {
+            "id":    "ladder",
+            "x":      9,
+            "y":      5,
+            "level": "wkw/wkw3"
+        },
+        {
+            "id":    "ladder",
+            "x":     11,
+            "y":      5,
+            "level": "wkw/wkw3f3"
+        }
+    ],
+    "nextLevel": [
+        null,
+        "wkw/wkw1",
+        null,
+        null
+    ],
+    "quirks": {
+        "hoverCoords": true
+    }
+}
